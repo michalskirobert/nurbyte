@@ -11,6 +11,9 @@ $duration-fast: 0.18s;
 $duration-normal: 0.28s;
 
 :root {
+  --font-pixelify: "Pixelify Sans", sans-serif;
+  --font-press: "Press Start 2P", monospace;
+  --font-terminal: "VT323", monospace;
   --ink: #f6f4ea;
   --muted: #c6d2d9;
   --yellow: #ffd21c;
@@ -20,7 +23,16 @@ $duration-normal: 0.28s;
   --line: #17455e;
   --green: #20ef9c;
   --red: #ff3e55;
-  --display: "Pixelify Sans", monospace;
-  --hud: "Press Start 2P", monospace;
-  --terminal: "VT323", monospace;
+  --display: var(--font-pixelify), "Pixelify Sans", monospace;
+  --hud: var(--font-press), "Press Start 2P", monospace;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --terminal:
+    ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+  --pixel-font: var(--display);
+  --arcade-font: var(--hud);
+  --terminal-font: var(--terminal);
+  --font-arcade: var(--hud);
+  --font-pixel: var(--display);
+  --font-cli: var(--terminal);
 }

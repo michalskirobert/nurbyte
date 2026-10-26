@@ -15,3 +15,29 @@ body {
 * {
   box-sizing: border-box;
 }
+
+body {
+  color: var(--ink);
+  background: #020b12;
+  font-family: var(--display);
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html[data-display-mode="contrast"] {
+  --product-border: #fff;
+  --product-contrast: contrast(1.06);
+}

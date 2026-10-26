@@ -1,6 +1,7 @@
 "use client";
 
 import { Heart } from "lucide-react";
+import styles from "./NotFoundLady.module.scss";
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -58,7 +59,8 @@ export default function NotFoundLady() {
   return (
     <button
       type="button"
-      className={`not-found-lady-v36 is-${state}`}
+      className={styles.lady}
+      data-lady-state={state}
       aria-label="Interact with Lady"
       onMouseEnter={() => state === "search" && setState("question")}
       onMouseLeave={() => state === "question" && setState("search")}
@@ -67,25 +69,27 @@ export default function NotFoundLady() {
       onClick={play}
     >
       {state !== "question" && (
-        <span className="not-found-lady-v36-bubble" aria-hidden="true">
+        <span
+          className={`${styles.bubble}${state === "love" ? ` ${styles.love}` : ""}`}
+          aria-hidden="true"
+        >
           {current.bubble}
         </span>
       )}
-      <span className="not-found-lady-v36-stage" aria-hidden="true">
-        {Object.entries(ladyState).map(([key, item]) => (
-          <Image
-            key={key}
-            src={item.src}
-            alt=""
-            width={item.width}
-            height={item.height}
-            priority
-            className={`not-found-lady-frame is-${key} ${state === key ? "is-active" : ""}`}
-          />
-        ))}
+      <span className={styles.stage} aria-hidden="true">
+        <Image
+          key={state}
+          src={current.src}
+          alt=""
+          width={current.width}
+          height={current.height}
+          priority={state === "search"}
+          sizes="(max-width: 600px) 42vw, 350px"
+          className={`${styles.frame}${state === "search" ? ` ${styles.search}` : ""}`}
+        />
       </span>
       {state === "love" && (
-        <span className="not-found-lady-v36-hearts" aria-hidden="true">
+        <span className={styles.hearts} aria-hidden="true">
           <i>
             <Heart aria-hidden="true" />
           </i>

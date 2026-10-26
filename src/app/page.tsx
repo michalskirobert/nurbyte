@@ -1,3 +1,5 @@
+import "../styles/master.scss";
+import AppIntro from "@/components/AppIntro/AppIntro";
 import SectionReveal from "@/components/motion/SectionReveal";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
@@ -8,8 +10,9 @@ import Tech from "@/components/Tech";
 export default function Page() {
   return (
     <>
+      <AppIntro />
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <SectionReveal />
         <Home />
         <Projects />

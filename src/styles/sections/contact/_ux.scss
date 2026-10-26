@@ -229,14 +229,6 @@
    The legacy stylesheet referenced literal Google font family names.
    next/font exposes hashed fonts through CSS variables, so wire the old
    tokens to those variables instead of allowing browser fallbacks. */
-:root {
-  --display: var(--font-pixelify), monospace !important;
-  --hud: var(--font-press), monospace !important;
-  --terminal: var(--font-terminal), monospace !important;
-  --pixel-font: var(--font-pixelify), monospace !important;
-  --arcade-font: var(--font-press), monospace !important;
-  --terminal-font: var(--font-terminal), monospace !important;
-}
 #contact .contact-head h2 {
   font-family: var(--display) !important;
   font-weight: 700 !important;

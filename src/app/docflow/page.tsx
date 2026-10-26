@@ -9,19 +9,20 @@ import {
   FileOutput,
   FileText,
   Mail,
-  ReceiptText,
+  FolderOpen,
   Sparkles,
 } from "lucide-react";
 import NurByteLogo from "@/components/NurByteLogo";
 import styles from "./DocFlow.module.scss";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nurbyte.dev";
-const appUrl = "https://docflow.nurbyte.dev";
+import ProductMotion from "@/components/ProductMotion";
+import { siteUrl, docflowUrl as appUrl } from "@/utils/constants/site";
+import { serializeStructuredData } from "@/utils/functions/structured-data";
 
 export const metadata: Metadata = {
-  title: "DocFlow — Document Management, Templates, PDF, Email & Invoicing",
+  title: "DocFlow — Document Management, Templates, PDF & Email",
   description:
-    "DocFlow is an all-in-one document workspace for creating and managing documents, reusable templates, PDFs, email content and invoicing workflows in one web app.",
+    "DocFlow is an all-in-one document workspace for creating and managing documents, reusable templates, PDFs and email content in one web app.",
   keywords: [
     "document management software",
     "document generator",
@@ -33,16 +34,15 @@ export const metadata: Metadata = {
     "reusable document templates",
     "email template software",
     "document email workflow",
-    "invoice workflow",
     "DocFlow",
   ],
   alternates: { canonical: "/docflow" },
   openGraph: {
     type: "website",
     url: `${siteUrl}/docflow`,
-    title: "DocFlow — Documents, Templates, PDF, Email & Invoicing",
+    title: "DocFlow — Documents, Templates, PDF & Email",
     description:
-      "Create and manage documents, reusable templates, PDFs, email content and invoicing workflows from one focused web workspace.",
+      "Create and manage documents, reusable templates, PDFs and email content from one focused web workspace.",
     images: [
       {
         url: "/assets/projects/docflow-dashboard.webp",
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DocFlow — Documents, Templates, PDF, Email & Invoicing",
+    title: "DocFlow — Documents, Templates, PDF & Email",
     description:
-      "All-in-one workspace for documents, reusable templates, PDF generation, email preparation and invoicing workflows by NurByte.",
+      "All-in-one workspace for documents, reusable templates, PDF generation and email preparation by NurByte.",
     images: ["/assets/projects/docflow-dashboard.webp"],
   },
 };
@@ -86,16 +86,16 @@ const features = [
     text: "Prepare email subjects and bodies from your workflow, preview the result and copy the content when it is ready.",
   },
   {
-    icon: ReceiptText,
-    title: "INVOICING WORKFLOWS",
-    text: "Keep document creation and invoicing-related work in the same workspace instead of splitting the workflow across unrelated tools.",
+    icon: FolderOpen,
+    title: "DOCUMENT MANAGEMENT",
+    text: "Keep reusable templates and generated documents organized in the same workspace.",
   },
 ];
 
 const faq = [
   {
     q: "What is DocFlow?",
-    a: "DocFlow is a NurByte web application for building reusable document templates, generating documents, preparing email content and managing invoicing workflows from one workspace.",
+    a: "DocFlow is a NurByte web application for building reusable document templates, generating documents, preparing email content in one workspace.",
   },
   {
     q: "Can I create reusable document templates?",
@@ -111,11 +111,11 @@ const faq = [
   },
   {
     q: "Can I manage documents, templates and email content in one place?",
-    a: "Yes. DocFlow is designed as one workspace for document-related work: reusable templates, generated documents, PDF output, email preparation and invoicing workflows stay connected instead of being spread across separate tools.",
+    a: "Yes. DocFlow is designed as one workspace for document-related work: reusable templates, generated documents, PDF output, and email preparation stay connected instead of being spread across separate tools.",
   },
   {
     q: "Who is DocFlow for?",
-    a: "DocFlow is built for people and teams that repeatedly create structured documents and want a reusable workflow for templates, changing data, PDFs, email content and invoicing-related work.",
+    a: "DocFlow is built for people and teams that repeatedly create structured documents and want a reusable workflow for templates, changing data, PDFs, and email content.",
   },
 ];
 
@@ -144,7 +144,7 @@ export default function DocFlowPage() {
     sameAs: appUrl,
     image: `${siteUrl}/assets/projects/docflow-dashboard.webp`,
     description:
-      "All-in-one web workspace for creating and managing documents, reusable templates, PDF output, email content and invoicing workflows.",
+      "All-in-one web workspace for creating and managing documents, reusable templates, PDF output and email content.",
     featureList: [
       "Document management",
       "Reusable document templates",
@@ -152,10 +152,9 @@ export default function DocFlowPage() {
       "Calculated fields and formulas",
       "Document preview and PDF generation",
       "Email subject and body preparation",
-      "Invoicing workflows",
     ],
     keywords:
-      "document management, document generator, document templates, PDF generation, email preparation, invoicing workflow",
+      "document management, document generator, document templates, PDF generation, email preparation",
     creator: {
       "@type": "Organization",
       name: "NurByte Software Lab",
@@ -174,7 +173,13 @@ export default function DocFlowPage() {
   };
 
   return (
-    <main className={styles.page}>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className={styles.page}
+      data-product-page
+    >
+      <ProductMotion />
       <div className={styles.scanlines} aria-hidden="true" />
       <header className={styles.header}>
         <Link
@@ -201,15 +206,15 @@ export default function DocFlowPage() {
             DOC<span>FLOW</span>
           </h1>
           <p className={styles.lede}>
-            One workspace for document-related work. Create and manage reusable
-            templates, generate documents and PDFs, prepare email content and
-            keep invoicing workflows together instead of jumping between tools.
+            An all-in-one document workspace by NurByte Software Lab. Create and
+            manage reusable templates, generate documents and PDFs, and prepare
+            related email content in one web app.
           </p>
           <div className={styles.heroBadges}>
             <span>TEMPLATES</span>
             <span>PDF</span>
             <span>EMAIL</span>
-            <span>INVOICING</span>
+            <span>VARIABLES</span>
           </div>
           <div className={styles.heroActions}>
             <a className={styles.primaryAction} href={appUrl}>
@@ -239,24 +244,23 @@ export default function DocFlowPage() {
 
       <section className={styles.intro}>
         <p className={styles.eyebrow}>DOCUMENT WORKSPACE</p>
-        <h2>YOUR DOCUMENT WORK, IN ONE PLACE.</h2>
+        <h2 data-reveal>YOUR DOCUMENT WORK, IN ONE PLACE.</h2>
         <p>
           DocFlow is an all-in-one document workspace for work that usually gets
           scattered across editors, files and email drafts. Create and manage
           reusable templates, generate documents and PDFs, prepare related email
-          content and keep invoicing workflows close to the documents they
-          belong to.
+          content in the same workspace.
         </p>
       </section>
 
       <section className={styles.features} id="features">
-        <div className={styles.sectionHeading}>
+        <div className={styles.sectionHeading} data-reveal>
           <p>FEATURE DATABASE</p>
           <h2>WHAT DOCFLOW DOES</h2>
         </div>
         <div className={styles.featureGrid}>
           {features.map(({ icon: Icon, title, text }) => (
-            <article key={title}>
+            <article key={title} data-reveal>
               <Icon aria-hidden="true" />
               <h3>{title}</h3>
               <p>{text}</p>
@@ -266,38 +270,37 @@ export default function DocFlowPage() {
       </section>
 
       <section className={styles.useCases}>
-        <div className={styles.sectionHeading}>
+        <div className={styles.sectionHeading} data-reveal>
           <p>ONE WORKSPACE</p>
           <h2>LESS COPYING. LESS TOOL SWITCHING.</h2>
         </div>
         <div className={styles.useCaseGrid}>
-          <article>
+          <article data-reveal>
             <h3>DOCUMENT MANAGEMENT</h3>
             <p>
               Keep generated documents and the reusable templates behind them in
               the same workflow, so recurring document work stays organized.
             </p>
           </article>
-          <article>
+          <article data-reveal>
             <h3>TEMPLATES + DATA</h3>
             <p>
               Separate reusable structure from changing values with variables,
               numeric fields and calculations instead of editing copies by hand.
             </p>
           </article>
-          <article>
+          <article data-reveal>
             <h3>PDF + EMAIL</h3>
             <p>
               Move from a prepared document to PDF output and related email
               content without rebuilding the same information in another tool.
             </p>
           </article>
-          <article>
-            <h3>INVOICING WORKFLOW</h3>
+          <article data-reveal>
+            <h3>RECURRING DOCUMENTS</h3>
             <p>
-              Keep invoicing-related work alongside the rest of your document
-              workflow instead of treating every document type as a separate
-              app.
+              Reuse document structures for recurring work, changing the data
+              while keeping the template and PDF workflow together.
             </p>
           </article>
         </div>
@@ -314,7 +317,11 @@ export default function DocFlowPage() {
             formatting task.
           </p>
         </div>
-        <div className={styles.flowTerminal} aria-label="DocFlow workflow">
+        <div
+          data-reveal
+          className={styles.flowTerminal}
+          aria-label="DocFlow workflow"
+        >
           <code>
             <b>01</b>
             <span>CREATE / EDIT TEMPLATE</span>
@@ -338,7 +345,7 @@ export default function DocFlowPage() {
         </div>
       </section>
 
-      <section className={styles.cta}>
+      <section className={styles.cta} data-reveal>
         <Sparkles aria-hidden="true" />
         <div>
           <p className={styles.eyebrow}>READY?</p>
@@ -354,7 +361,7 @@ export default function DocFlowPage() {
       </section>
 
       <section className={styles.faq}>
-        <div className={styles.sectionHeading}>
+        <div className={styles.sectionHeading} data-reveal>
           <p>HELP DATABASE</p>
           <h2>DOCFLOW FAQ</h2>
         </div>
@@ -371,6 +378,7 @@ export default function DocFlowPage() {
           <b>NurByte</b> Software Lab <span>{"// DOCFLOW"}</span>
         </div>
         <div className={styles.footerLinks}>
+          <Link href="/hosts-editor">EXPLORE HOSTS EDITOR</Link>
           <Link href="/">
             <ArrowLeft aria-hidden="true" /> RETURN TO NURBYTE
           </Link>
@@ -384,7 +392,7 @@ export default function DocFlowPage() {
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+          dangerouslySetInnerHTML={{ __html: serializeStructuredData(data) }}
         />
       ))}
     </main>

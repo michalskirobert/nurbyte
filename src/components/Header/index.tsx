@@ -1,6 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import NurByteLogo from "@/components/NurByteLogo";
+import styles from "./Header.module.scss";
+import { observeSections } from "@/utils/functions/observe-sections";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Menu, Sun } from "lucide-react";
 import HeaderLady from "./HeaderLady";
@@ -13,6 +15,7 @@ const DISPLAY_MODE_EVENT = "nurbyte-display-mode-change";
 
 const subscribeToDisplayMode = (callback: () => void) => {
   window.addEventListener(DISPLAY_MODE_EVENT, callback);
+
   return () => window.removeEventListener(DISPLAY_MODE_EVENT, callback);
 };
 
@@ -35,50 +38,54 @@ export default function Header() {
 
   const changeDisplayMode = (mode: DisplayMode) => {
     document.documentElement.dataset.displayMode = mode;
-    localStorage.setItem("nurbyte-display-mode", mode);
+    try {
+      localStorage.setItem("nurbyte-display-mode", mode);
+    } catch {
+      document.documentElement.dataset.displayMode = mode;
+    }
     window.dispatchEvent(new Event(DISPLAY_MODE_EVENT));
   };
 
+  useEffect(
+    () =>
+      observeSections({
+        selector: "main > section[id]",
+        expected: 5,
+        threshold: 0.55,
+        onEnter: (section) => setActive(section.id),
+      }),
+    [],
+  );
+
   useEffect(() => {
-    const sections = [
-      ...document.querySelectorAll<HTMLElement>("main section[id]"),
-    ];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { threshold: 0.55 },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const updateHash = () => {
+      const id = window.location.hash.slice(1);
+      if (["home", "projects", "about", "tech", "contact"].includes(id))
+        setActive(id);
+    };
+    const frame = requestAnimationFrame(updateHash);
+    window.addEventListener("hashchange", updateHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", updateHash);
+    };
   }, []);
 
   return (
     <>
       <header className="hud">
-        <a
-          className="brand"
-          href="#home"
-          aria-label="NurByte home"
+        <div
+          className={styles.brand}
           onMouseEnter={() => setBrandHovered(true)}
           onMouseLeave={() => setBrandHovered(false)}
           onFocus={() => setBrandHovered(true)}
           onBlur={() => setBrandHovered(false)}
         >
-          <Image
-            className="brand-mark"
-            src="/assets/brand/nurbyte-mark.png"
-            alt=""
-            width={34}
-            height={34}
-            priority
-          />
-          <span>
-            <b>Nur</b>Byte<small>Software Lab &lt;/&gt;</small>
-          </span>
+          <a className={styles.home} href="#home" aria-label="NurByte home">
+            <NurByteLogo priority />
+          </a>
           <HeaderLady menuOpen={open} brandHovered={brandHovered} />
-        </a>
+        </div>
         <Navigation active={active} />
         <div className="hud-actions">
           <span className="online">
@@ -127,6 +134,8 @@ export default function Header() {
           <button
             className="menu-btn"
             aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen(true)}
           >
             <Menu />

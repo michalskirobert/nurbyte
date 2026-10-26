@@ -1,0 +1,153 @@
+{
+  "tag_name": "v2.3.3",
+  "html_url": "https://github.com/michalskirobert/hosts-editor/releases/tag/v2.3.3",
+  "published_at": "2026-10-19T11:35:01Z",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Hosts-Editor-2.3.3-linux-amd64.deb",
+      "state": "uploaded",
+      "size": 208861260,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-linux-amd64.deb"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-linux-arm64.AppImage",
+      "state": "uploaded",
+      "size": 242719487,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-linux-arm64.AppImage"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-linux-arm64.deb",
+      "state": "uploaded",
+      "size": 204085336,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-linux-arm64.deb"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-linux-x86_64.AppImage",
+      "state": "uploaded",
+      "size": 242475376,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-linux-x86_64.AppImage"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-mac-x64.dmg",
+      "state": "uploaded",
+      "size": 279420012,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-mac-x64.dmg"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-mac-x64.dmg.blockmap",
+      "state": "uploaded",
+      "size": 293567,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-mac-x64.dmg.blockmap"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-mac-x64.zip",
+      "state": "uploaded",
+      "size": 269538170,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-mac-x64.zip"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-win-arm64.exe",
+      "state": "uploaded",
+      "size": 410355090,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-win-arm64.exe"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-win-arm64.exe.blockmap",
+      "state": "uploaded",
+      "size": 405911,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-win-arm64.exe.blockmap"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-win-arm64.zip",
+      "state": "uploaded",
+      "size": 536545832,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-win-arm64.zip"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-win-x64.exe",
+      "state": "uploaded",
+      "size": 416004309,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-win-x64.exe"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-win-x64.exe.blockmap",
+      "state": "uploaded",
+      "size": 411949,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-win-x64.exe.blockmap"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-win-x64.zip",
+      "state": "uploaded",
+      "size": 538612903,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-win-x64.zip"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-win.exe",
+      "state": "uploaded",
+      "size": 825532910,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-win.exe"
+    },
+    {
+      "name": "Hosts-Editor-2.3.3-win.exe.blockmap",
+      "state": "uploaded",
+      "size": 815237,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts-Editor-2.3.3-win.exe.blockmap"
+    },
+    {
+      "name": "Hosts.Editor-2.3.3-mac-arm64.dmg",
+      "state": "uploaded",
+      "size": 273150403,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts.Editor-2.3.3-mac-arm64.dmg"
+    },
+    {
+      "name": "Hosts.Editor-2.3.3-mac-arm64.dmg.blockmap",
+      "state": "uploaded",
+      "size": 285870,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts.Editor-2.3.3-mac-arm64.dmg.blockmap"
+    },
+    {
+      "name": "Hosts.Editor-2.3.3-mac-arm64.zip",
+      "state": "uploaded",
+      "size": 263282354,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts.Editor-2.3.3-mac-arm64.zip"
+    },
+    {
+      "name": "Hosts.Editor-2.3.3-mac-arm64.zip.blockmap",
+      "state": "uploaded",
+      "size": 276520,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts.Editor-2.3.3-mac-arm64.zip.blockmap"
+    },
+    {
+      "name": "Hosts.Editor-2.3.3-mac-x64.zip.blockmap",
+      "state": "uploaded",
+      "size": 280088,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/Hosts.Editor-2.3.3-mac-x64.zip.blockmap"
+    },
+    {
+      "name": "latest-linux-arm64.yml",
+      "state": "uploaded",
+      "size": 565,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/latest-linux-arm64.yml"
+    },
+    {
+      "name": "latest-linux.yml",
+      "state": "uploaded",
+      "size": 567,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/latest-linux.yml"
+    },
+    {
+      "name": "latest-mac.yml",
+      "state": "uploaded",
+      "size": 844,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/latest-mac.yml"
+    },
+    {
+      "name": "latest.yml",
+      "state": "uploaded",
+      "size": 673,
+      "browser_download_url": "https://github.com/michalskirobert/hosts-editor/releases/download/v2.3.3/latest.yml"
+    }
+  ]
+}

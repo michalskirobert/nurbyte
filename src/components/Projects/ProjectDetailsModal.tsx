@@ -2,7 +2,8 @@
 
 import { Download, X, ExternalLink, LockKeyhole } from "lucide-react";
 import Image from "next/image";
-import { useEffect } from "react";
+import { useRef } from "react";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { createPortal } from "react-dom";
 import type { Project } from "./types";
 
@@ -13,17 +14,8 @@ export default function ProjectDetailsModal({
   project: Project | null;
   onClose: () => void;
 }) {
-  useEffect(() => {
-    if (!project) return;
-    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    addEventListener("keydown", key);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      removeEventListener("keydown", key);
-      document.body.style.overflow = previous;
-    };
-  }, [project, onClose]);
+  const modalRef = useRef<HTMLElement>(null);
+  useDialogFocus(modalRef, Boolean(project), onClose);
   if (!project || typeof document === "undefined") return null;
   return createPortal(
     <div
@@ -32,6 +24,8 @@ export default function ProjectDetailsModal({
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <section
+        ref={modalRef}
+        tabIndex={-1}
         className="arcade-modal"
         role="dialog"
         aria-modal="true"

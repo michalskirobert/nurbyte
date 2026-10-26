@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { Sun, X } from "lucide-react";
 import { navigation } from "./navigationItems";
 
@@ -16,8 +18,21 @@ export default function MobileMenu({
   displayMode,
   onDisplayModeChange,
 }: Props) {
+  const drawerRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(drawerRef, open, onClose);
+
   return (
-    <div className={`mobile-drawer ${open ? "open" : ""}`} aria-hidden={!open}>
+    <div
+      ref={drawerRef}
+      id="mobile-navigation"
+      className={`mobile-drawer ${open ? "open" : ""}`}
+      role="dialog"
+      aria-modal={open ? true : undefined}
+      aria-labelledby="mobile-menu-title"
+      aria-hidden={!open}
+      inert={!open}
+      tabIndex={-1}
+    >
       <button
         className="drawer-close"
         onClick={onClose}
@@ -26,7 +41,9 @@ export default function MobileMenu({
         <X aria-hidden="true" />
       </button>
 
-      <div className="drawer-heading">MENU // NAVIGATION</div>
+      <div id="mobile-menu-title" className="drawer-heading">
+        MENU // NAVIGATION
+      </div>
       <nav className="drawer-navigation" aria-label="Mobile navigation">
         {navigation.map(({ label, id }) => (
           <a key={id} href={`#${id}`} onClick={onClose}>

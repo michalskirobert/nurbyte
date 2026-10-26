@@ -24,6 +24,12 @@ export const POST = async (request: Request): Promise<NextResponse> => {
       { status: 201 },
     );
   } catch (error) {
+    if (error instanceof SyntaxError) {
+      return NextResponse.json(
+        { ok: false, message: "Invalid JSON request." },
+        { status: 400 },
+      );
+    }
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         {

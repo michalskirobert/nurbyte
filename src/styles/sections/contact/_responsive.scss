@@ -103,18 +103,6 @@
 /* === v16.6 typography restoration ===
    Font aliases only. Original master.css remains the source of truth for
    sizes, line-height, letter-spacing and which UI uses which face. */
-:root {
-  --display: var(--font-pixelify), system-ui, sans-serif;
-  --hud: var(--font-press), ui-monospace, monospace;
-  --terminal:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
-  --pixel-font: var(--font-pixelify), system-ui, sans-serif;
-  --arcade-font: var(--font-press), ui-monospace, monospace;
-  --terminal-font:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
-}
 
 /* The hero must keep the compact display face from the accepted composition. */
 .hero h1,

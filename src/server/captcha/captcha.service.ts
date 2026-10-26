@@ -46,7 +46,9 @@ export const createCaptcha = (): CaptchaChallenge => {
   const nonce = randomBytes(12).toString("base64url");
   const payload = `${value}:${String(expiresAt)}:${nonce}`;
   const signature = sign(payload);
-  const token = Buffer.from(`${payload}:${signature}`).toString("base64url");
+  const token = Buffer.from(
+    `${String(expiresAt)}:${nonce}:${signature}`,
+  ).toString("base64url");
   const svg = createSvg(value);
 
   return {
@@ -61,14 +63,25 @@ export const verifyCaptcha = (
 ): boolean => {
   try {
     const decoded = Buffer.from(token, "base64url").toString("utf8");
-    const [value, expiresAtRaw, nonce, signature, ...rest] = decoded.split(":");
+    const [expiresAtRaw, nonce, signature, ...rest] = decoded.split(":");
+    const value = submittedAnswer.trim().toUpperCase();
 
-    if (rest.length > 0 || !value || !expiresAtRaw || !nonce || !signature) {
+    if (
+      rest.length > 0 ||
+      !/^[A-HJ-NP-Z2-9]{6}$/.test(value) ||
+      !expiresAtRaw ||
+      !nonce ||
+      !signature
+    ) {
       return false;
     }
 
     const expiresAt = Number(expiresAtRaw);
-    if (!Number.isFinite(expiresAt) || Date.now() > expiresAt) {
+    if (
+      !Number.isFinite(expiresAt) ||
+      Date.now() > expiresAt ||
+      expiresAt > Date.now() + CAPTCHA_TTL_MS
+    ) {
       return false;
     }
 
@@ -78,8 +91,7 @@ export const verifyCaptcha = (
 
     return (
       receivedBuffer.length === expectedBuffer.length &&
-      timingSafeEqual(receivedBuffer, expectedBuffer) &&
-      value.toUpperCase() === submittedAnswer.trim().toUpperCase()
+      timingSafeEqual(receivedBuffer, expectedBuffer)
     );
   } catch {
     return false;

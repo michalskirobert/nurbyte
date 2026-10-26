@@ -1,3 +1,4 @@
+import styles from "./TechInspector.module.scss";
 import type { Technology } from "./types";
 
 export default function TechInspector({
@@ -6,9 +7,9 @@ export default function TechInspector({
   technology: Technology;
 }) {
   return (
-    <aside className="tech-inspector" aria-live="polite">
-      <span className="tech-inspector-kicker">SELECTED TECHNOLOGY</span>
-      <div className="tech-inspector-icon">
+    <aside className={styles.inspector} data-tech-inspector aria-live="polite">
+      <span className={styles.kicker}>SELECTED TECHNOLOGY</span>
+      <div className={styles.icon}>
         {/* eslint-disable-next-line @next/next/no-img-element -- remote SimpleIcons URL is dynamic and intentionally lazy-loaded. */}
         <img
           src={`https://cdn.simpleicons.org/${technology.icon}/${technology.color}`}
@@ -22,7 +23,7 @@ export default function TechInspector({
       <h3>{technology.name.toUpperCase()}</h3>
       <span>{technology.role}</span>
       <p>{technology.description}</p>
-      <div className="tech-signal">
+      <div className={styles.signal}>
         <span>PROFILE</span>
         <b>● FRONTEND / CROSS-PLATFORM</b>
       </div>

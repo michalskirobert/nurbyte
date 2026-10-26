@@ -1,32 +1,48 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #fff;
-  font-family: var(--hud);
-  font-size: 22px;
+  gap: 9px;
+  color: #f6f4ea;
+  white-space: nowrap;
   line-height: 1;
 }
-
 .mark {
-  width: 54px;
-  height: 54px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
-  flex: 0 0 54px;
+  flex: 0 0 36px;
 }
-
 .wordmark {
   display: block;
+  font-family: var(--body);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
-
 .wordmark b {
   color: var(--yellow);
 }
-
 .wordmark small {
   display: block;
-  margin-top: 7px;
-  font-family: var(--display);
-  font-size: 12px;
-  letter-spacing: 1px;
+  margin-top: 6px;
+  font: 10px/1.2 var(--terminal);
+  letter-spacing: 0.5px;
+  font-weight: 400;
+}
+@media (max-width: 420px) {
+  .logo {
+    gap: 7px;
+  }
+  .mark {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+  .wordmark {
+    font-size: 18px;
+  }
+  .wordmark small {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
 }

@@ -1,0 +1,32 @@
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #92751e;
+  background: #06131e;
+  color: var(--yellow);
+  cursor: pointer;
+}
+.controls button:hover {
+  background: #102b35;
+  border-color: var(--yellow);
+}
+.controls button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+.controls svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 850px) {
+  .controls {
+    margin-left: 18px;
+  }
+}

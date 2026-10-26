@@ -2,8 +2,8 @@
   --he-bg: #020b12;
   --he-panel: rgba(4, 20, 31, 0.94);
   --he-line: #17455e;
-  min-height: 100vh;
-  overflow: hidden;
+  min-height: 100svh;
+  overflow: clip;
   color: var(--ink);
   background:
     radial-gradient(
@@ -13,7 +13,7 @@
     ),
     linear-gradient(rgba(2, 11, 18, 0.84), rgba(2, 11, 18, 0.96)),
     url("/assets/backgrounds/projects.webp") center/cover fixed;
-  font-family: var(--font-pixelify), var(--display);
+  font-family: var(--body);
 }
 
 .scanlines {
@@ -66,7 +66,7 @@
   min-height: calc(100vh - 76px);
   margin: auto;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(34px, 6vw, 90px);
   padding: 70px 0;
@@ -236,7 +236,7 @@
   width: min(1200px, 100%);
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 .platformCard,
@@ -300,7 +300,7 @@
 }
 .macDownloads {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
 .macDownloads .downloadButton {
@@ -331,7 +331,7 @@
 .hostsInfo {
   padding: 100px max(4vw, 20px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 70px;
   align-items: center;
   background: #06121b;
@@ -414,18 +414,6 @@
     var(--hud);
 }
 
-:global(html[data-display-mode="contrast"]) .page {
-  --ink: #fff;
-  --muted: #fff;
-  --he-line: #fff;
-  filter: contrast(1.06);
-}
-:global(html[data-display-mode="contrast"]) .platformCard,
-:global(html[data-display-mode="contrast"]) .featureGrid article,
-:global(html[data-display-mode="contrast"]) .faq details {
-  border-color: #fff;
-}
-
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
@@ -439,7 +427,7 @@
     grid-template-columns: 1fr;
   }
   .featureGrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .hostsInfo {
     grid-template-columns: 1fr;
@@ -568,14 +556,14 @@
   font-family: var(--font-terminal), var(--terminal);
 }
 .featureGrid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 @media (max-width: 900px) {
   .archHelp {
     grid-template-columns: 1fr;
   }
   .featureGrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 @media (max-width: 620px) {
@@ -584,5 +572,198 @@
   }
   .downloadButton {
     grid-template-columns: 20px 1fr auto;
+  }
+}
+
+.page {
+  filter: var(--product-contrast, none);
+  overflow-wrap: anywhere;
+}
+.page section[id] {
+  scroll-margin-top: 90px;
+}
+.page a:focus-visible,
+.page summary:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+.header {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back,
+.footer a {
+  min-height: 44px;
+  line-height: 1.6;
+}
+.heroCopy,
+.heroVisual,
+.featureGrid > article {
+  min-width: 0;
+}
+.heroVisual {
+  margin: 0;
+}
+.hero h1 {
+  line-height: 1.1;
+}
+.sectionHeading h2 {
+  line-height: 1.35;
+  font-size: clamp(20px, 3.5vw, 42px);
+}
+.primaryAction,
+.secondaryAction {
+  padding-block: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+.featureGrid article {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.featureGrid article:hover {
+  border-color: var(--yellow);
+  box-shadow:
+    5px 5px 0 #010609,
+    0 0 18px #ffd21c12;
+}
+.faq summary {
+  min-height: 48px;
+}
+.faq details[open] {
+  border-color: var(--yellow);
+}
+.faq details[open] > p {
+  animation: answer-enter 180ms ease-out;
+}
+.page [data-reveal-state="visible"] {
+  animation: section-enter 650ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.featureGrid article:nth-child(3n + 2) {
+  animation-delay: 65ms;
+}
+.featureGrid article:nth-child(3n) {
+  animation-delay: 130ms;
+}
+@keyframes section-enter {
+  from {
+    opacity: 0.35;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes answer-enter {
+  from {
+    opacity: 0.55;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes hero-enter {
+  from {
+    translate: 0 10px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy > h1 {
+    animation: hero-enter 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  .heroVisual {
+    animation: hero-enter 750ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  .heroActions {
+    animation: hero-enter 700ms ease-out both;
+  }
+}
+@media (max-width: 900px) {
+  .page {
+    background-attachment: scroll;
+  }
+  .hero {
+    gap: 38px;
+  }
+}
+@media (max-width: 420px) {
+  .header {
+    padding-inline: 12px;
+  }
+  .back {
+    font-size: 6px;
+    gap: 5px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 10vw, 42px);
+    letter-spacing: -0.04em;
+  }
+  .windowLabel {
+    font-size: 6px;
+    left: 10px;
+  }
+  .primaryAction,
+  .secondaryAction {
+    font-size: 7px;
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page [data-reveal-state],
+  .faq details[open] > p,
+  .heroCopy > h1,
+  .heroVisual,
+  .heroActions {
+    animation: none;
+  }
+  .page a,
+  .featureGrid article {
+    transition: none;
+  }
+}
+
+.guideLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  color: var(--yellow);
+  line-height: 1.5;
+}
+.releaseNote {
+  margin-block: 18px 26px;
+  color: #aebfc7;
+  font-size: 17px;
+}
+.releaseNote a {
+  color: var(--yellow);
+  text-underline-offset: 3px;
+}
+.downloadButton > span {
+  min-width: 0;
+}
+.downloadButton small {
+  opacity: 1;
+}
+.platformCard {
+  border-color: var(--product-border, #31566a);
+}
+@media (max-width: 420px) {
+  .platformCard {
+    padding: 18px;
+  }
+  .downloadButton {
+    padding: 10px;
+    font-size: 7px;
+  }
+  .archHelp {
+    padding: 14px;
   }
 }

@@ -12,8 +12,8 @@ export default function NurByteLogo({ priority = false }: NurByteLogoProps) {
         className={styles.mark}
         src="/assets/brand/nurbyte-mark.png"
         alt=""
-        width={54}
-        height={54}
+        width={36}
+        height={36}
         priority={priority}
       />
       <span className={styles.wordmark}>

@@ -1,0 +1,14 @@
+.skipLink {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100001;
+  padding: 14px 20px;
+  color: #020b12;
+  background: var(--yellow);
+  border: 2px solid #020b12;
+  transform: translateY(-180%);
+}
+.skipLink:focus {
+  transform: translateY(0);
+}

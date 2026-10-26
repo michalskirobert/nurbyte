@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { X } from "lucide-react";
 import { projects } from "./projects.data";
 
@@ -8,6 +10,8 @@ type Props = {
 };
 
 export default function ProjectsArchive({ open, onClose, onSelect }: Props) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(panelRef, open, onClose);
   return (
     <div
       className="project-grid-modal"
@@ -17,6 +21,8 @@ export default function ProjectsArchive({ open, onClose, onSelect }: Props) {
       }}
     >
       <div
+        ref={panelRef}
+        tabIndex={-1}
         className="project-grid-panel"
         role="dialog"
         aria-modal="true"

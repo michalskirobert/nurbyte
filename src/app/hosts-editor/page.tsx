@@ -1,53 +1,27 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense } from "react";
+import ProductMotion from "@/components/ProductMotion";
+import HostsDocumentation from "@/components/HostsDocumentation";
+import HostsDownloads, { DownloadFallback } from "@/components/HostsDownloads";
+import { hostsRepositoryUrl, siteUrl } from "@/utils/constants/site";
+import { serializeStructuredData } from "@/utils/functions/structured-data";
 import {
-  Apple,
   ArrowLeft,
   Download,
   Github,
   HardDrive,
   History,
-  Laptop,
   Search,
   ShieldCheck,
-  TerminalSquare,
   Undo2,
   MessageSquareText,
 } from "lucide-react";
 import NurByteLogo from "@/components/NurByteLogo";
 import styles from "./HostsEditor.module.scss";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nurbyte.dev";
-const repository =
-  process.env.HOSTS_EDITOR_GITHUB_REPO ?? "michalskirobert/hosts-editor";
-const releasesUrl = `https://github.com/${repository}/releases/latest`;
-
-type ReleaseAsset = {
-  name: string;
-  browser_download_url: string;
-  size: number;
-};
-
-type GithubRelease = {
-  tag_name: string;
-  html_url: string;
-  assets: ReleaseAsset[];
-};
-
-type Downloads = {
-  version: string | null;
-  releaseUrl: string;
-  macArm: ReleaseAsset | null;
-  macIntel: ReleaseAsset | null;
-  windowsX64: ReleaseAsset | null;
-  windowsArm: ReleaseAsset | null;
-  linuxX64AppImage: ReleaseAsset | null;
-  linuxX64Deb: ReleaseAsset | null;
-  linuxArmAppImage: ReleaseAsset | null;
-  linuxArmDeb: ReleaseAsset | null;
-};
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: "Hosts File Editor – Free GUI for Windows, macOS & Linux",
@@ -92,92 +66,7 @@ export const metadata: Metadata = {
   },
 };
 
-function findAsset(assets: ReleaseAsset[], pattern: RegExp) {
-  return assets.find((asset) => pattern.test(asset.name)) ?? null;
-}
-
-async function getDownloads(): Promise<Downloads> {
-  const fallback: Downloads = {
-    version: null,
-    releaseUrl: releasesUrl,
-    macArm: null,
-    macIntel: null,
-    windowsX64: null,
-    windowsArm: null,
-    linuxX64AppImage: null,
-    linuxX64Deb: null,
-    linuxArmAppImage: null,
-    linuxArmDeb: null,
-  };
-
-  try {
-    const response = await fetch(
-      `https://api.github.com/repos/${repository}/releases/latest`,
-      {
-        headers: {
-          Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28",
-        },
-        next: { revalidate: 3600 },
-      },
-    );
-
-    if (!response.ok) return fallback;
-
-    const release = (await response.json()) as GithubRelease;
-    const assets = release.assets ?? [];
-
-    return {
-      version: release.tag_name || null,
-      releaseUrl: release.html_url || releasesUrl,
-      macArm: findAsset(assets, /mac-arm64\.dmg$/i),
-      macIntel: findAsset(assets, /mac-x64\.dmg$/i),
-      windowsX64: findAsset(assets, /win-x64\.zip$/i),
-      windowsArm: findAsset(assets, /win-arm64\.zip$/i),
-      linuxX64AppImage: findAsset(assets, /linux-x86_64\.AppImage$/i),
-      linuxX64Deb: findAsset(assets, /linux-amd64\.deb$/i),
-      linuxArmAppImage: findAsset(assets, /linux-arm64\.AppImage$/i),
-      linuxArmDeb: findAsset(assets, /linux-arm64\.deb$/i),
-    };
-  } catch {
-    return fallback;
-  }
-}
-
-function formatSize(bytes: number) {
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-}
-
-function DownloadLink({
-  asset,
-  fallback,
-  children,
-  note,
-}: {
-  asset: ReleaseAsset | null;
-  fallback: string;
-  children: ReactNode;
-  note: string;
-}) {
-  return (
-    <a
-      className={styles.downloadButton}
-      href={asset?.browser_download_url ?? fallback}
-      aria-label={`${String(children)} – ${note}`}
-    >
-      <Download aria-hidden="true" />
-      <span>
-        {children}
-        <small>{note}</small>
-      </span>
-      <small>{asset ? formatSize(asset.size) : "GitHub"}</small>
-    </a>
-  );
-}
-
-export default async function HostsEditorPage() {
-  const downloads = await getDownloads();
-
+export default function HostsEditorPage() {
   const breadcrumbData = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -211,7 +100,7 @@ export default async function HostsEditorPage() {
     ],
     [
       "Can Hosts Editor create backups?",
-      "Yes. Hosts Editor 2.2.0 supports manual backups and optional daily automatic backups. Automatic backups are cleaned up separately while manual backups are kept until you remove them.",
+      "Yes. Hosts Editor supports manual backups and optional daily automatic backups. Automatic backups are cleaned up separately while manual backups are kept until you remove them.",
     ],
   ];
 
@@ -225,26 +114,14 @@ export default async function HostsEditorPage() {
     })),
   };
 
-  const softwareData = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Hosts Editor",
-    alternateName: "NurByte Hosts Editor",
-    applicationCategory: "DeveloperApplication",
-    applicationSubCategory: "Hosts file editor",
-    operatingSystem: "macOS, Windows, Linux",
-    url: `${siteUrl}/hosts-editor`,
-    image: `${siteUrl}/assets/projects/hosts-editor-2.2.0.webp`,
-    screenshot: `${siteUrl}/assets/projects/hosts-editor-2.2.0.webp`,
-    description:
-      "Completely free and ad-free cross-platform GUI hosts file editor with a modern interface, tabs, Objects and Text modes, search, system-hosts import, local backups, safe writes and update checks.",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    downloadUrl: downloads.releaseUrl,
-    ...(downloads.version ? { softwareVersion: downloads.version } : {}),
-  };
-
   return (
-    <main className={styles.page}>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className={styles.page}
+      data-product-page
+    >
+      <ProductMotion />
       <div className={styles.scanlines} aria-hidden="true" />
       <header className={styles.header}>
         <Link
@@ -261,37 +138,38 @@ export default async function HostsEditorPage() {
 
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>FREE GUI HOSTS FILE EDITOR // v2.2.0</p>
+          <p className={styles.eyebrow}>
+            NURBYTE // FREE GUI HOSTS FILE EDITOR
+          </p>
           <h1>
             HOSTS <span>EDITOR</span>
           </h1>
           <p className={styles.lede}>
-            Edit and manage your hosts file without living in Terminal. A
-            completely free, ad-free visual hosts file editor for macOS, Windows
-            and Linux with a modern UI, tabs, search, backups, safe writes and
-            both Objects and Text editing modes.
+            Hosts Editor by NurByte Software Lab is a completely free, ad-free
+            visual hosts file editor for macOS, Windows and Linux with a modern
+            UI, tabs, search, backups, safe writes and both Objects and Text
+            editing modes.
           </p>
           <div className={styles.heroBadges}>
             <span>100% FREE</span>
             <span>NO ADS</span>
             <span>NO ACCOUNT</span>
             <span>MAC / WIN / LINUX</span>
-            <span>OPEN SOURCE</span>
+            <span>FREE TO USE</span>
           </div>
           <div className={styles.heroActions}>
             <a className={styles.primaryAction} href="#download">
               <Download aria-hidden="true" /> DOWNLOAD HOSTS EDITOR
             </a>
-            <a
-              className={styles.secondaryAction}
-              href={`https://github.com/${repository}`}
-            >
-              <Github aria-hidden="true" /> VIEW SOURCE ON GITHUB
+            <a className={styles.secondaryAction} href={hostsRepositoryUrl}>
+              <Github aria-hidden="true" /> VIEW PROJECT ON GITHUB
             </a>
           </div>
         </div>
         <figure className={styles.heroVisual}>
-          <span className={styles.windowLabel}>HOSTS_EDITOR // 2.2.0</span>
+          <span className={styles.windowLabel}>
+            HOSTS_EDITOR // SCREENSHOT 2.2.0
+          </span>
           <Image
             src="/assets/projects/hosts-editor-2.2.0.webp"
             alt="Hosts Editor 2.2.0 showing settings, automatic backups, update checking, tabs and safe write status"
@@ -308,106 +186,13 @@ export default async function HostsEditorPage() {
       </section>
 
       <section className={styles.downloadSection} id="download">
-        <div className={styles.sectionHeading}>
+        <div className={styles.sectionHeading} data-reveal>
           <p>CHOOSE YOUR BUILD</p>
           <h2>DOWNLOAD HOSTS EDITOR</h2>
-          <span>
-            {downloads.version
-              ? `LATEST RELEASE ${downloads.version}`
-              : "LATEST GITHUB RELEASE"}
-          </span>
         </div>
-
-        <div className={styles.downloadGrid}>
-          <article className={styles.platformCard}>
-            <Apple aria-hidden="true" />
-            <h3>macOS</h3>
-            <p>
-              Choose Apple Silicon for M-series Macs or Intel for older Intel
-              Macs.
-            </p>
-            <div className={styles.buildList}>
-              <DownloadLink
-                asset={downloads.macArm}
-                fallback={downloads.releaseUrl}
-                note="ARM64 · M1 / M2 / M3 / M4+ · DMG"
-              >
-                APPLE SILICON
-              </DownloadLink>
-              <DownloadLink
-                asset={downloads.macIntel}
-                fallback={downloads.releaseUrl}
-                note="x64 · Intel Mac · DMG"
-              >
-                INTEL 64-BIT
-              </DownloadLink>
-            </div>
-          </article>
-
-          <article className={styles.platformCard}>
-            <Laptop aria-hidden="true" />
-            <h3>Windows</h3>
-            <p>
-              Most Intel and AMD PCs use x64. Choose ARM64 only for Windows on
-              ARM.
-            </p>
-            <div className={styles.buildList}>
-              <DownloadLink
-                asset={downloads.windowsX64}
-                fallback={downloads.releaseUrl}
-                note="x64 · Intel / AMD 64-bit · ZIP"
-              >
-                WINDOWS x64
-              </DownloadLink>
-              <DownloadLink
-                asset={downloads.windowsArm}
-                fallback={downloads.releaseUrl}
-                note="ARM64 · Windows on ARM · ZIP"
-              >
-                WINDOWS ARM64
-              </DownloadLink>
-            </div>
-          </article>
-
-          <article className={styles.platformCard}>
-            <TerminalSquare aria-hidden="true" />
-            <h3>Linux</h3>
-            <p>
-              x86_64 means x64. aarch64/arm64 means ARM64. AppImage and Debian
-              packages are available.
-            </p>
-            <div className={styles.buildList}>
-              <DownloadLink
-                asset={downloads.linuxX64AppImage}
-                fallback={downloads.releaseUrl}
-                note="x64 / x86_64 · AppImage"
-              >
-                LINUX x64
-              </DownloadLink>
-              <DownloadLink
-                asset={downloads.linuxX64Deb}
-                fallback={downloads.releaseUrl}
-                note="x64 / amd64 · Debian / Ubuntu · DEB"
-              >
-                LINUX x64 DEB
-              </DownloadLink>
-              <DownloadLink
-                asset={downloads.linuxArmAppImage}
-                fallback={downloads.releaseUrl}
-                note="ARM64 / aarch64 · AppImage"
-              >
-                LINUX ARM64
-              </DownloadLink>
-              <DownloadLink
-                asset={downloads.linuxArmDeb}
-                fallback={downloads.releaseUrl}
-                note="ARM64 · Debian / Ubuntu · DEB"
-              >
-                LINUX ARM64 DEB
-              </DownloadLink>
-            </div>
-          </article>
-        </div>
+        <Suspense fallback={<DownloadFallback loading />}>
+          <HostsDownloads />
+        </Suspense>
 
         <aside className={styles.archHelp}>
           <div>
@@ -428,18 +213,18 @@ export default async function HostsEditorPage() {
           </code>
         </aside>
         <p className={styles.releaseNote}>
-          Buttons resolve to the matching asset from the latest published GitHub
-          release. Release metadata is cached for one hour.
+          Only packages published in the displayed release are offered. Need
+          help? Follow the installation guide for your platform below.
         </p>
       </section>
 
       <section className={styles.features}>
-        <div className={styles.sectionHeading}>
-          <p>HOSTS EDITOR 2.2.0</p>
+        <div className={styles.sectionHeading} data-reveal>
+          <p>HOSTS EDITOR BY NURBYTE</p>
           <h2>A REAL UI FOR YOUR HOSTS FILE</h2>
         </div>
         <div className={styles.featureGrid}>
-          <article>
+          <article data-reveal>
             <HardDrive />
             <h3>TABS & WORKSPACES</h3>
             <p>
@@ -447,7 +232,7 @@ export default async function HostsEditorPage() {
               of one giant manually commented hosts file.
             </p>
           </article>
-          <article>
+          <article data-reveal>
             <Search />
             <h3>OBJECTS + TEXT</h3>
             <p>
@@ -455,7 +240,7 @@ export default async function HostsEditorPage() {
               editor. Search large configurations without losing context.
             </p>
           </article>
-          <article>
+          <article data-reveal>
             <History />
             <h3>SMART BACKUPS</h3>
             <p>
@@ -463,7 +248,7 @@ export default async function HostsEditorPage() {
               Automatic cleanup never removes your manual backups.
             </p>
           </article>
-          <article>
+          <article data-reveal>
             <ShieldCheck />
             <h3>SAFE WRITES</h3>
             <p>
@@ -472,7 +257,7 @@ export default async function HostsEditorPage() {
               system file.
             </p>
           </article>
-          <article>
+          <article data-reveal>
             <Undo2 />
             <h3>DISCARD CHANGES</h3>
             <p>
@@ -480,7 +265,7 @@ export default async function HostsEditorPage() {
               instead of manually undoing every edit.
             </p>
           </article>
-          <article>
+          <article data-reveal>
             <MessageSquareText />
             <h3>HELP & FEEDBACK</h3>
             <p>
@@ -511,7 +296,7 @@ export default async function HostsEditorPage() {
             keep backups and apply changes from one cross-platform desktop app.
           </p>
         </div>
-        <div className={styles.paths}>
+        <div className={styles.paths} data-reveal>
           <code>
             <b>macOS / Linux hosts file</b>
             <span>/etc/hosts</span>
@@ -527,8 +312,10 @@ export default async function HostsEditorPage() {
         </div>
       </section>
 
+      <HostsDocumentation />
+
       <section className={styles.faq}>
-        <div className={styles.sectionHeading}>
+        <div className={styles.sectionHeading} data-reveal>
           <p>HOSTS FILE HELP</p>
           <h2>HOSTS EDITOR FAQ</h2>
         </div>
@@ -544,6 +331,7 @@ export default async function HostsEditorPage() {
         <div>
           <b>NurByte</b> Software Lab <span>{"// HOSTS EDITOR"}</span>
         </div>
+        <Link href="/docflow">EXPLORE DOCFLOW</Link>
         <Link href="/">
           <ArrowLeft aria-hidden="true" /> RETURN TO NURBYTE
         </Link>
@@ -551,15 +339,13 @@ export default async function HostsEditorPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareData) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeStructuredData(breadcrumbData),
+        }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+        dangerouslySetInnerHTML={{ __html: serializeStructuredData(faqData) }}
       />
     </main>
   );

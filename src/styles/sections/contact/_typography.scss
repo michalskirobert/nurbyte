@@ -25,7 +25,7 @@
 .about-log p,
 .tech-inspector p,
 .arcade-modal-body > p {
-  font-family: var(--pixel-font) !important;
+  font-family: var(--body) !important;
   font-weight: 400 !important;
 }
 .section-kicker,
@@ -77,17 +77,6 @@
 }
 
 /* === v15 HOTFIX: restore the arcade typography system === */
-:root {
-  --font-arcade: var(--font-press), "Press Start 2P", monospace;
-  --font-pixel: var(--font-pixelify), "Pixelify Sans", monospace;
-  --font-cli: var(--font-terminal), "VT323", monospace;
-  --arcade-font: var(--font-arcade) !important;
-  --pixel-font: var(--font-pixel) !important;
-  --terminal-font: var(--font-cli) !important;
-  --display: var(--font-arcade) !important;
-  --hud: var(--font-arcade) !important;
-  --terminal: var(--font-cli) !important;
-}
 .hero-copy h1,
 .projects-head h2,
 .about-head h2,
@@ -120,7 +109,7 @@
 .about-profile p,
 .about-log p,
 .tech-inspector p {
-  font-family: var(--font-pixel) !important;
+  font-family: var(--body) !important;
 }
 .contact-terminal,
 .contact-terminal input,

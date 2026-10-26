@@ -8,6 +8,7 @@
   background: #020617;
   color: var(--ink);
   isolation: isolate;
+  animation: intro-timeout 1ms step-end 5.5s forwards;
   opacity: 1;
   transition:
     opacity 320ms ease,
@@ -494,5 +495,13 @@
   }
   .intro {
     transition-duration: 120ms;
+  }
+}
+
+@keyframes intro-timeout {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 }

@@ -1,32 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Pixelify_Sans, Press_Start_2P, VT323 } from "next/font/google";
+import "../styles/base/_fonts.scss";
 import "./globals.css";
-import "../styles/master.scss";
-import AppIntro from "@/components/AppIntro/AppIntro";
+import "../styles/abstracts/_variables.scss";
+import { siteUrl } from "@/utils/constants/site";
+import { serializeStructuredData } from "@/utils/functions/structured-data";
+import styles from "./Layout.module.scss";
 
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-
-const pixelify = Pixelify_Sans({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-pixelify",
-  display: "swap",
-});
-const press = Press_Start_2P({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-press",
-  display: "swap",
-});
-const terminal = VT323({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-terminal",
-  display: "swap",
-});
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nurbyte.dev";
 
 const DISPLAY_MODE_INIT = `
   try {
@@ -198,46 +179,6 @@ const structuredData = {
         },
       ],
     },
-    {
-      "@type": "SoftwareApplication",
-      name: "DocFlow",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      url: `${siteUrl}/docflow`,
-      sameAs: "https://docflow.nurbyte.dev",
-      description:
-        "All-in-one web workspace for creating and managing documents, reusable templates, PDF output, email content and invoicing workflows.",
-      featureList: [
-        "Document management",
-        "Reusable document templates",
-        "Document generation",
-        "PDF generation",
-        "Email preparation",
-        "Invoicing workflows",
-      ],
-      creator: { "@id": `${siteUrl}/#organization` },
-    },
-    {
-      "@type": "SoftwareApplication",
-      name: "Hosts Editor",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS, Windows, Linux",
-      url: `${siteUrl}/hosts-editor`,
-      description:
-        "Completely free, ad-free, cross-platform graphical hosts file editor for macOS, Windows and Linux with a modern UI, workspaces, text and object editing, backups and safe writes.",
-      featureList: [
-        "Free and ad-free",
-        "macOS, Windows and Linux",
-        "x64 and ARM64 builds",
-        "Tabs and workspaces",
-        "Objects and Text editing modes",
-        "System hosts import",
-        "Manual and automatic local backups",
-        "Safe hosts file writes",
-      ],
-      creator: { "@id": `${siteUrl}/#organization` },
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    },
   ],
 };
 
@@ -249,19 +190,34 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <link
+          rel="preload"
+          href="/assets/fonts/pixelify-sans.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/assets/fonts/press-start-2p.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <script dangerouslySetInnerHTML={{ __html: DISPLAY_MODE_INIT }} />
       </head>
-      <body
-        suppressHydrationWarning
-        className={`${pixelify.variable} ${press.variable} ${terminal.variable}`}
-      >
-        <AppIntro />
+      <body suppressHydrationWarning>
+        <a className={styles.skipLink} href="#main-content">
+          Skip to main content
+        </a>
         {children}
         <SpeedInsights />
         <Analytics />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: serializeStructuredData(structuredData),
+          }}
         />
       </body>
     </html>

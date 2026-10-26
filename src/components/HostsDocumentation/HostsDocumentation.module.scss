@@ -1,0 +1,116 @@
+.documentation {
+  padding: clamp(48px, 7vw, 90px) max(4vw, 20px);
+  background: #06121b;
+  border-top: 1px solid #31566a;
+  color: #c9d7dc;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 90px;
+}
+.inner {
+  width: min(1100px, 100%);
+  margin-inline: auto;
+}
+.eyebrow {
+  color: var(--green);
+  font: 8px/1.8 var(--hud);
+}
+.documentation h2 {
+  color: var(--ink);
+  font: clamp(18px, 3vw, 32px)/1.5 var(--hud);
+}
+.documentation h3 {
+  color: var(--yellow);
+  font: clamp(15px, 2vw, 22px)/1.5 var(--hud);
+}
+.documentation h4 {
+  margin-top: 0;
+  color: var(--yellow);
+  font-size: 22px;
+}
+.documentation p,
+.documentation li {
+  font-size: 19px;
+}
+.documentation a {
+  color: var(--yellow);
+  text-underline-offset: 4px;
+}
+.documentation a:focus-visible,
+.documentation summary:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 24px 36px;
+}
+.platforms a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #537388;
+  background: #020b12;
+  text-decoration: none;
+  transition: border-color 180ms ease;
+}
+.platforms a:hover {
+  border-color: var(--yellow);
+}
+.guide {
+  padding-block: 28px;
+  border-top: 1px solid #31566a;
+  scroll-margin-top: 90px;
+}
+.guide ol {
+  padding-left: 1.6em;
+}
+.guide li + li {
+  margin-top: 10px;
+}
+.guide details {
+  margin-block: 12px;
+  border: 1px solid #31566a;
+  background: #020b12;
+}
+.guide summary {
+  min-height: 48px;
+  padding: 16px;
+  cursor: pointer;
+  color: var(--yellow);
+  font-size: 20px;
+}
+.guide details p,
+.guide details ol,
+.guide details pre {
+  margin: 0 18px 18px;
+}
+.guide details > a {
+  display: inline-block;
+  margin: 0 18px 18px;
+}
+.guide code {
+  font: 18px/1.6 var(--terminal);
+  color: #e4edf0;
+}
+.guide pre {
+  padding: 14px;
+  border: 1px solid #31566a;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.security {
+  margin-block: 24px;
+  padding: clamp(16px, 3vw, 28px);
+  border-left: 3px solid var(--yellow);
+  background: #020b12;
+  scroll-margin-top: 90px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .platforms a {
+    transition: none;
+  }
+}

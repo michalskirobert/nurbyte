@@ -1,43 +1,39 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import {
-  confirmationMail,
-  ownerMail,
-  type ContactPayload,
-} from "@/lib/mail/templates";
+import { z } from "zod";
+import { confirmationMail, ownerMail } from "@/lib/mail/templates";
 
 export const runtime = "nodejs";
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const categories = new Set(["project", "collaboration", "hello"]);
+const contactSchema = z.object({
+  name: z.string().trim().min(2).max(80),
+  email: z.string().trim().email().max(160),
+  message: z.string().trim().min(10).max(250),
+  category: z.enum(["project", "collaboration", "hello"]),
+});
 
 export async function POST(request: Request) {
+  let input: unknown;
   try {
-    const body = (await request.json()) as Partial<ContactPayload>;
-    const name = body.name?.trim() ?? "",
-      email = body.email?.trim() ?? "",
-      message = body.message?.trim() ?? "",
-      category = body.category ?? "";
-    if (name.length < 2 || name.length > 80)
-      return NextResponse.json(
-        { ok: false, error: "Please enter a valid name." },
-        { status: 400 },
-      );
-    if (!emailPattern.test(email) || email.length > 160)
-      return NextResponse.json(
-        { ok: false, error: "Please enter a valid email address." },
-        { status: 400 },
-      );
-    if (!categories.has(category))
-      return NextResponse.json(
-        { ok: false, error: "Please select a valid topic." },
-        { status: 400 },
-      );
-    if (message.length < 10 || message.length > 250)
-      return NextResponse.json(
-        { ok: false, error: "Message must contain 10–250 characters." },
-        { status: 400 },
-      );
-
+    input = await request.json();
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "Invalid JSON request." },
+      { status: 400 },
+    );
+  }
+  const parsed = contactSchema.safeParse(input);
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "Please check your name, email, topic and message (10–250 characters).",
+      },
+      { status: 400 },
+    );
+  }
+  const { name, email, message, category } = parsed.data;
+  try {
     const host = process.env.SMTP_HOST,
       user = process.env.SMTP_USER,
       pass = process.env.SMTP_PASS;
@@ -64,33 +60,33 @@ export async function POST(request: Request) {
       name,
       email,
       message,
-      category: category as ContactPayload["category"],
+      category,
     };
     const from = `"${process.env.MAIL_FROM_NAME ?? "NurByte Software Lab"}" <${process.env.MAIL_FROM_EMAIL}>`;
 
-    await transporter.verify();
-    const [ownerResult, confirmationResult] = await Promise.all([
-      transporter.sendMail({
-        from,
-        to: process.env.MAIL_TO_EMAIL,
-        replyTo: email,
-        ...ownerMail(payload),
-      }),
-      transporter.sendMail({
+    await transporter.sendMail({
+      from,
+      to: process.env.MAIL_TO_EMAIL,
+      replyTo: email,
+      ...ownerMail(payload),
+    });
+    let confirmationSent = false;
+    try {
+      await transporter.sendMail({
         from,
         to: email,
         replyTo: process.env.MAIL_TO_EMAIL,
         ...confirmationMail(payload),
-      }),
-    ]);
-
-    return NextResponse.json({
-      ok: true,
-      ownerMessageId: ownerResult.messageId,
-      confirmationMessageId: confirmationResult.messageId,
-    });
+      });
+      confirmationSent = true;
+    } catch {
+      console.warn("Contact message delivered; confirmation delivery failed.");
+    }
+    return NextResponse.json({ ok: true, confirmationSent });
   } catch (error) {
-    console.error("Contact mail error", error);
+    console.error("Contact mail delivery failed.", {
+      type: error instanceof Error ? error.name : "UnknownError",
+    });
     return NextResponse.json(
       { ok: false, error: "The message could not be sent. Please try again." },
       { status: 500 },

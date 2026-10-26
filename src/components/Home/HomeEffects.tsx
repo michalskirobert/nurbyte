@@ -40,7 +40,9 @@ export default function HomeEffects() {
       };
     }
 
-    const handlePointerMove = (event: PointerEvent) => {
+    let frame = 0;
+    let pendingPointer: PointerEvent | null = null;
+    const updatePointer = (event: PointerEvent) => {
       const rect = home.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
@@ -50,11 +52,12 @@ export default function HomeEffects() {
     };
 
     const handlePointerLeave = () => {
+      pendingPointer = null;
       home.style.setProperty("--px", "0px");
       home.style.setProperty("--py", "0px");
     };
 
-    const handleScroll = () => {
+    const updateScroll = () => {
       const rect = home.getBoundingClientRect();
       const scrollY = Math.max(0, Math.min(window.innerHeight, -rect.top));
 
@@ -72,16 +75,30 @@ export default function HomeEffects() {
       home.classList.toggle("is-leaving", leave > 0);
     };
 
-    home.addEventListener("pointermove", handlePointerMove);
+    const queueFrame = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (pendingPointer) updatePointer(pendingPointer);
+        pendingPointer = null;
+        updateScroll();
+      });
+    };
+    const handlePointerMove = (event: PointerEvent) => {
+      pendingPointer = event;
+      queueFrame();
+    };
+    home.addEventListener("pointermove", handlePointerMove, { passive: true });
     home.addEventListener("pointerleave", handlePointerLeave);
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", queueFrame, { passive: true });
 
-    handleScroll();
+    updateScroll();
 
     return () => {
       home.removeEventListener("pointermove", handlePointerMove);
       home.removeEventListener("pointerleave", handlePointerLeave);
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", queueFrame);
+      cancelAnimationFrame(frame);
 
       home.style.setProperty("--px", "0px");
       home.style.setProperty("--py", "0px");

@@ -1,44 +1,57 @@
-# NurByte — Next.js migration of the accepted HTML master
+# NurByte Software Lab
 
-Source: `NurByte_TECH_Master_v2(3).zip`.
+Existing NurByte website: Next.js 16.3.6 App Router, React 19.1.1, TypeScript and Yarn 4.12.0. The established dark/gold arcade design, artwork, Lady interactions and homepage intro are retained.
 
-## Scope
+## Local development
 
-This phase migrates the accepted HOME, PROJECTS, ABOUT and TECH sections to:
-
-- Next.js App Router
-- React + TypeScript
-- split component architecture
-- `index.tsx` as each component-folder entry point
-- Tailwind CSS available as the primary styling system for new/refactored UI
-- the accepted master stylesheet retained temporarily as `src/app/master.css` to preserve the HTML master's exact visual appearance during migration
-
-CONTACT is intentionally not included yet. The themed 404 is also deferred.
-
-## Why `master.css` is still present
-
-The uploaded HTML master contains ~1400 lines of tuned CSS, including responsive rules, pseudo-elements, arcade effects, scene composition, scanlines, and exact asset positioning. Replacing all of it with approximate Tailwind classes in one pass changes the design. This migration first preserves the visual source of truth while moving structure and behavior to React. After visual parity is confirmed, rules can be converted incrementally to Tailwind without redesigning the page.
-
-## Run
+Use Node.js 22+ and Corepack (validation used Node.js 24.22.1):
 
 ```bash
-rm -rf .next node_modules .pnp.cjs .pnp.loader.mjs
-yarn install
+corepack enable
+yarn install --immutable
+cp .env.example .env.local
 yarn dev
 ```
 
-`.yarnrc.yml` explicitly uses:
+Set SMTP and CAPTCHA values privately; do not commit credentials. Product pages and the homepage can build without SMTP configuration. Contact and feedback delivery require configuration at runtime.
 
-```yaml
-nodeLinker: node-modules
+## Validation
+
+```bash
+yarn test
+yarn lint
+yarn typecheck
+yarn build
+yarn start
 ```
 
-## v2
+Tests use Node's test runner and the existing TypeScript dependency. Network and SMTP behavior are mocked where necessary; tests send no real email and do not edit system hosts.
 
-Restores the accepted HTML master's HOME pointer/scroll parallax, HOME leaving transition, fireflies, and PROJECTS scroll parallax using React lifecycle-safe effects. Mobile HOME remains protected by the master's <=760px overrides.
+## Release downloads
 
-## v37
+`src/server/github/downloads.ts` fetches the official latest stable GitHub release server-side with a four-second timeout and 30-minute Next.js revalidation. `release.ts` validates response shape, stable tags, repository URLs, same-release asset URLs, explicit architectures and supported package formats. Unknown packages are omitted rather than guessed. All displayed download URLs come directly from the GitHub response.
 
-- 404 sniffing Lady is mirrored so her nose points toward the 404 number.
-- Added an application preload gate for the large scene backgrounds, key project screenshots, NurByte mark, 404 Lady states and web fonts.
-- The loader stays above the UI until those assets are available, then fades out to avoid Vercel showing an incomplete scene that fills in afterward.
+Release metadata is streamed inside a Suspense boundary; unavailable metadata produces an explicit official-releases fallback. SoftwareApplication data is built from that same result. The version inside the old 2.2.0 screenshot is identified as a screenshot version, not the current release.
+
+Run on a Next.js server or compatible managed hosting with persistent Next.js caching/ISR support. Static export is not suitable for runtime release refresh. ISR is request-driven and may serve the previous cached response while revalidation runs; it is not an exact background publication timer. Do not add a deployment-only fixed version or a second browser-side release fetch.
+
+## Documentation and product identity
+
+- `/hosts-editor#installation`: macOS, Windows, Linux and troubleshooting.
+- `/hosts-editor#macos-security`: direct, refresh-safe macOS approval guidance, outside collapsed details.
+- `/docflow`: document workspace overview; the application remains at `https://docflow.nurbyte.dev`.
+- `/sitemap.xml`, `/robots.txt`, `/llms.txt`: public crawlable indexes.
+
+The current site is English-only. This revision preserves that architecture and does not add a localization framework.
+
+## Deployment
+
+No deployment is performed by this package. Preserve existing production environment values. Review `AUDIT-REPORT.md` before deployment, especially the production www redirect, Lighthouse/native-device limitations and desktop-app boundary. See `docs/HOSTS-EDITOR-UPDATE-MANAGER.md` for the separate desktop implementation specification.
+
+## Typography and recovery
+
+The three existing arcade families are served locally from `public/assets/fonts` with their OFL licenses. `src/styles/base/_fonts.scss` owns the font faces; `src/styles/abstracts/_variables.scss` owns typography aliases. Use Pixelify Sans for headings, Press Start 2P for short HUD labels, the system family for body text, and a system monospace stack for terminal content. Do not redefine these root aliases in section styles.
+
+The homepage imports its scene stylesheet. The custom 404 page owns scoped page and mascot modules, so it never relies on loading the homepage first. Shared branding and the recovered project cards and technology panel use scoped modules.
+
+After a production build, run `node scripts/check-build.mjs` to check generated HTML, metadata, anchors, asset paths, intro isolation, documentation, and the 404 stylesheet/mascot regression. `docs/recovery-responsive-checks.json` records Chromium viewport checks; these are not native Safari/iOS tests or Lighthouse scores.

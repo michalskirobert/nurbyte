@@ -1,5 +1,7 @@
 "use client";
 
+import styles from "./ContactForm.module.scss";
+
 import { ChevronRight, CornerDownLeft } from "lucide-react";
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 type Step =
@@ -55,10 +57,13 @@ export default function ContactForm() {
   useEffect(() => {
     viewportRef.current?.scrollTo({
       top: viewportRef.current.scrollHeight,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
     });
   }, [lines, step, progress]);
   useEffect(() => {
+    if (step === "name") return;
     const target = step === "message" ? messageRef.current : inputRef.current;
     target?.focus({ preventScroll: true });
   }, [step]);
@@ -76,7 +81,7 @@ export default function ContactForm() {
   const run = () => {
     const clean = value.trim();
     if (step === "name") {
-      if (clean.length < 2) {
+      if (clean.length < 2 || clean.length > 80) {
         fail(
           "That name looks too short.",
           "Please enter at least 2 characters.",
@@ -112,7 +117,7 @@ export default function ContactForm() {
       return;
     }
     if (step === "email") {
-      if (!emailPattern.test(clean)) {
+      if (!emailPattern.test(clean) || clean.length > 160) {
         command(`contact email ${clean || "(empty)"}`);
         fail(
           `That email doesn't look right: "${clean || "(empty)"}"`,
@@ -192,7 +197,6 @@ export default function ContactForm() {
     append({ text: "Validating form data...", tone: "muted" });
     setStep("sending");
     setProgress(18);
-    await new Promise((resolve) => setTimeout(resolve, 220));
     append(
       { text: "✓ Form data validated", tone: "success" },
       { text: "Connecting to NurByte mail service...", tone: "muted" },
@@ -207,13 +211,19 @@ export default function ContactForm() {
       const result = (await response.json()) as {
         ok?: boolean;
         error?: string;
+        confirmationSent?: boolean;
       };
       if (!response.ok || !result.ok)
         throw new Error(result.error || "Mail service rejected the message.");
       setProgress(100);
       append(
         { text: "✓ Message delivered", tone: "success" },
-        { text: `✓ Confirmation sent to ${email}`, tone: "success" },
+        {
+          text: result.confirmationSent
+            ? `✓ Confirmation sent to ${email}`
+            : "Message delivered. A confirmation email could not be sent.",
+          tone: result.confirmationSent ? "success" : "warning",
+        },
         {
           text: "Thank you. I'll get back to you as soon as possible.",
           tone: "success",
@@ -237,7 +247,10 @@ export default function ContactForm() {
     }
   };
   return (
-    <form className="contact-terminal contact-cli" onSubmit={send}>
+    <form
+      className={`${styles.terminal} contact-terminal contact-cli`}
+      onSubmit={send}
+    >
       <div className="term-bar">
         <i />
         <i />
@@ -246,7 +259,7 @@ export default function ContactForm() {
       </div>
       <div
         ref={viewportRef}
-        className="cli-screen"
+        className={styles.screen}
         aria-live="polite"
         onClick={(e) => {
           if ((e.target as HTMLElement).closest("button")) return;
@@ -279,7 +292,11 @@ export default function ContactForm() {
                     ? "Your email address"
                     : "Project category"
               }
-              autoComplete="off"
+              maxLength={step === "name" ? 80 : step === "email" ? 160 : 20}
+              autoComplete={
+                step === "name" ? "name" : step === "email" ? "email" : "off"
+              }
+              inputMode={step === "email" ? "email" : "text"}
               spellCheck={false}
             />
           </div>
@@ -323,6 +340,7 @@ export default function ContactForm() {
                 onChange={(e) => setMessage(e.target.value)}
                 onKeyDown={messageKey}
                 maxLength={250}
+                aria-label="Your message"
                 placeholder="Type your message here…"
               />
             </div>

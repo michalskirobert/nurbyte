@@ -1,9 +1,4 @@
 /* === Next migration v3: fonts / interactions / contact === */
-:root {
-  --pixel-font: var(--font-pixelify), monospace;
-  --arcade-font: var(--font-press), monospace;
-  --terminal-font: var(--font-terminal), monospace;
-}
 body {
   font-family: var(--pixel-font);
 }

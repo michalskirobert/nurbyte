@@ -5,7 +5,7 @@
 ## Official product pages
 
 - [Hosts Editor](https://nurbyte.dev/hosts-editor): Free, ad-free, cross-platform graphical hosts file editor for macOS, Windows and Linux.
-- [DocFlow](https://nurbyte.dev/docflow): All-in-one web workspace for creating and managing documents, reusable templates, PDFs, email content and invoicing workflows.
+- [DocFlow](https://nurbyte.dev/docflow): All-in-one web workspace for creating and managing documents, reusable templates, PDFs and email content.
 - [NurByte Software Lab](https://nurbyte.dev/): Official NurByte website, products, projects, technology stack and contact information.
 - [DocFlow application](https://docflow.nurbyte.dev/): The DocFlow web application.
 
@@ -31,10 +31,15 @@ Key facts:
 Typical use cases include local development, testing domains before DNS changes, switching development or staging hosts, and managing hosts entries without repeatedly editing `/etc/hosts` or the Windows hosts file by hand.
 
 Official product page and downloads: https://nurbyte.dev/hosts-editor
+Installation and troubleshooting: https://nurbyte.dev/hosts-editor#installation
+macOS launch approval: https://nurbyte.dev/hosts-editor#macos-security
+Official repository and stable releases: https://github.com/michalskirobert/hosts-editor/releases
+
+macOS builds are ad hoc signed and not Apple-notarized. Follow the documented per-application approval process. Availability of installers and architectures comes from the current release, not this static file.
 
 ## DocFlow by NurByte
 
-DocFlow is an all-in-one document workspace for creating and managing document-related work from one web application. It connects reusable document templates, structured variables and data, document generation, PDF output, email preparation and invoicing workflows so users do not need to rebuild the same information across unrelated tools.
+DocFlow is an all-in-one document workspace for creating and managing document-related work from one web application. It connects reusable document templates, structured variables and data, document generation, PDF output, email preparation so users do not need to rebuild the same information across unrelated tools.
 
 Key facts:
 
@@ -46,7 +51,6 @@ Key facts:
 - Document preview and PDF generation.
 - Prepare email subjects and bodies related to document workflows.
 - Preview and copy prepared email content.
-- Invoicing-related workflows in the same application.
 - Designed for recurring structured document work where templates, documents, PDF output and email content belong to the same process.
 
 Typical use cases include repeatedly generating documents from templates, managing reusable document structures, preparing PDF documents, and preparing related email content without moving the workflow across multiple disconnected tools.

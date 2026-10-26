@@ -1,3 +1,4 @@
+import styles from "./ProjectCard.module.scss";
 import { Download, ExternalLink, LockKeyhole } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
@@ -12,43 +13,43 @@ export default function ProjectCard({
 }) {
   return (
     <article
-      className={`project-rail-card${project.locked ? " locked" : ""}`}
+      className={`${styles.card}${project.locked ? ` ${styles.locked}` : ""}`}
       data-project={project.id}
     >
-      <div className="project-rail-art">
+      <div className={styles.art}>
         {project.image ? (
           <Image
             src={project.image}
             alt={`${project.name} screenshot`}
             fill
-            sizes="(max-width:760px) 82vw,820px"
-            style={{ objectFit: "cover" }}
+            sizes="(max-width:850px) 82vw, 460px"
+            style={{ objectFit: "contain" }}
           />
         ) : (
-          <div className="locked-art">
+          <div className={styles.placeholder}>
             <b>?</b>
             <span>PROJECT LOCKED</span>
           </div>
         )}
-        <span className="rail-number">
+        <span className={styles.number}>
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
-      <div className="project-rail-info">
-        <div className="project-meta">
+      <div className={styles.info}>
+        <div className={styles.meta}>
           <span>{project.type}</span>
           <i>{project.status}</i>
         </div>
         <h3>{project.name}</h3>
         <p>{project.description}</p>
-        <div className="project-tech">
+        <div className={styles.tech}>
           {project.tech.map((x) => (
             <span key={x}>{x}</span>
           ))}
         </div>
-        <div className="project-actions">
+        <div className={styles.actions}>
           {project.locked ? (
-            <span className="project-open disabled inline-flex items-center justify-center gap-2 whitespace-nowrap">
+            <span className={styles.disabled}>
               <LockKeyhole
                 aria-hidden="true"
                 className="h-[1em] w-[1em] shrink-0 self-center stroke-[2.25]"
@@ -58,7 +59,7 @@ export default function ProjectCard({
           ) : project.url ? (
             project.external ? (
               <a
-                className="project-open inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                className={styles.action}
                 href={project.url}
                 aria-label={`${project.actionLabel ?? "Open project"}: ${project.name}`}
                 target="_blank"
@@ -79,7 +80,7 @@ export default function ProjectCard({
               </a>
             ) : (
               <Link
-                className="project-open inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                className={styles.action}
                 href={project.url as Route}
                 aria-label={`${project.actionLabel ?? "Open project"}: ${project.name}`}
               >
@@ -94,7 +95,7 @@ export default function ProjectCard({
           {project.secondaryUrl ? (
             project.secondaryExternal ? (
               <a
-                className="project-open inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                className={styles.action}
                 href={project.secondaryUrl}
                 aria-label={`${project.secondaryActionLabel ?? "Open app"}: ${project.name}`}
                 target="_blank"
@@ -108,7 +109,7 @@ export default function ProjectCard({
               </a>
             ) : (
               <Link
-                className="project-open inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                className={styles.action}
                 href={project.secondaryUrl as Route}
                 aria-label={`${project.secondaryActionLabel ?? "Open"}: ${project.name}`}
               >

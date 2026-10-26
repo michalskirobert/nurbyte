@@ -6,9 +6,9 @@ export const projects: Project[] = [
     type: "WEB APP / SAAS",
     status: "● ACTIVE",
     description:
-      "Document workflow software for reusable templates, document generation, email preparation and invoicing in one focused workspace.",
+      "Document workflow software for reusable templates, document generation, PDF generation and email preparation in one focused workspace.",
     details:
-      "DocFlow is a document productivity workspace for building reusable templates, generating documents, preparing email content and managing invoicing workflows from one application.",
+      "DocFlow is a document productivity workspace for building reusable templates, generating documents, generating PDFs and preparing email content from one application.",
     image: "/assets/projects/docflow-dashboard.webp",
     tech: ["NEXT.JS", "TYPESCRIPT", "PRISMA", "POSTGRESQL"],
     url: "/docflow",

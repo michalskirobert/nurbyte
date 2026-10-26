@@ -1,0 +1,29 @@
+.terminal {
+  min-width: 0;
+  align-self: start;
+}
+.screen {
+  min-height: 300px;
+  max-height: 540px;
+  height: clamp(320px, 46vh, 480px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(16px, 2.5vw, 28px);
+  background: rgba(1, 10, 14, 0.97);
+  font: 14px/1.65 var(--terminal);
+  scrollbar-color: #71621d #07151d;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.screen input,
+.screen textarea {
+  caret-color: var(--yellow);
+}
+@media (max-width: 760px) {
+  .screen {
+    height: 360px;
+    max-height: 60svh;
+    min-height: 280px;
+    padding: 16px;
+  }
+}
