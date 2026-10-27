@@ -123,7 +123,7 @@
 #about.about-game,
 #tech.tech-game,
 #contact.contact-game {
-  background: #06131b !important;
+  background: var(--home-section-base, #06131b) !important;
   position: relative !important;
   isolation: isolate;
 }

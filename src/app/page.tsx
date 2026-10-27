@@ -1,4 +1,6 @@
 import "../styles/master.scss";
+import HomeBackground from "@/components/HomeBackground";
+import background from "@/components/HomeBackground/HomeBackground.module.scss";
 import AppIntro from "@/components/AppIntro/AppIntro";
 import SectionReveal from "@/components/motion/SectionReveal";
 import About from "@/components/About";
@@ -12,7 +14,8 @@ export default function Page() {
     <>
       <AppIntro />
       <Header />
-      <main id="main-content" tabIndex={-1}>
+      <main className={background.page} id="main-content" tabIndex={-1}>
+        <HomeBackground />
         <SectionReveal />
         <Home />
         <Projects />

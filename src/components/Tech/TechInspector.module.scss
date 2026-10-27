@@ -6,13 +6,13 @@
   flex-direction: column;
   gap: 16px;
   padding: clamp(18px, 2vw, 28px);
-  border: 2px solid #a98725;
-  background: rgba(4, 15, 23, 0.93);
+  border: 2px solid var(--mode-border, #a98725);
+  background: var(--mode-surface, rgba(4, 15, 23, 0.93));
   box-shadow: 8px 8px 0 #02070cd6;
   overflow-wrap: anywhere;
 }
 .kicker {
-  color: #9dd4d9;
+  color: var(--mode-text, #9dd4d9);
   font: 7px/1.8 var(--hud);
 }
 .icon {
@@ -34,12 +34,12 @@
   letter-spacing: -0.025em;
 }
 .inspector > span:not(.kicker) {
-  color: #eef4f2;
+  color: var(--mode-text, #eef4f2);
   font: 7px/1.8 var(--hud);
 }
 .inspector p {
   margin: 0;
-  color: #c9d5d2;
+  color: var(--mode-text, #c9d5d2);
   font: 16px/1.65 var(--body);
 }
 .signal {
@@ -47,11 +47,11 @@
   flex-wrap: wrap;
   gap: 10px;
   padding-top: 16px;
-  border-top: 1px solid #685923;
+  border-top: 1px solid var(--mode-border, #685923);
   font: 7px/1.8 var(--hud);
 }
 .signal span {
-  color: #9bb0b9;
+  color: var(--mode-text, #9bb0b9);
 }
 .signal b {
   color: var(--green);

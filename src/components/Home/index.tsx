@@ -1,3 +1,4 @@
+import background from "@/components/HomeBackground/HomeBackground.module.scss";
 import { ChevronDown } from "lucide-react";
 import AmbientWorld from "./AmbientWorld";
 import HeroCharacters from "./HeroCharacters";
@@ -8,10 +9,14 @@ import HomeStatus from "./HomeStatus";
 
 export default function Home() {
   return (
-    <section id="home" className="scene hero" data-scene="home">
+    <section
+      id="home"
+      className={`scene hero ${background.section}`}
+      data-scene="home"
+    >
       <AmbientWorld />
       <HomeStatus />
-      <div className="shade" />
+      <div className={`shade ${background.legacyShade}`} />
       <div className="ambient" />
       <HeroContent />
       <HeroTerminal />

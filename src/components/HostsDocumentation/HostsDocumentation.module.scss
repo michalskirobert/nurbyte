@@ -1,8 +1,8 @@
 .documentation {
   padding: clamp(48px, 7vw, 90px) max(4vw, 20px);
-  background: #06121b;
-  border-top: 1px solid #31566a;
-  color: #c9d7dc;
+  background: var(--mode-surface, #06121b);
+  border-top: 1px solid var(--mode-border, #31566a);
+  color: var(--mode-text, #c9d7dc);
   line-height: 1.65;
   overflow-wrap: anywhere;
   scroll-margin-top: 90px;
@@ -52,8 +52,8 @@
   align-items: center;
   min-height: 44px;
   padding: 8px 16px;
-  border: 1px solid #537388;
-  background: #020b12;
+  border: 1px solid var(--mode-border, #537388);
+  background: var(--mode-surface, #020b12);
   text-decoration: none;
   transition: border-color 180ms ease;
 }
@@ -62,7 +62,7 @@
 }
 .guide {
   padding-block: 28px;
-  border-top: 1px solid #31566a;
+  border-top: 1px solid var(--mode-border, #31566a);
   scroll-margin-top: 90px;
 }
 .guide ol {
@@ -73,8 +73,8 @@
 }
 .guide details {
   margin-block: 12px;
-  border: 1px solid #31566a;
-  background: #020b12;
+  border: 1px solid var(--mode-border, #31566a);
+  background: var(--mode-surface, #020b12);
 }
 .guide summary {
   min-height: 48px;
@@ -94,19 +94,19 @@
 }
 .guide code {
   font: 18px/1.6 var(--terminal);
-  color: #e4edf0;
+  color: var(--mode-text, #e4edf0);
 }
 .guide pre {
   padding: 14px;
-  border: 1px solid #31566a;
+  border: 1px solid var(--mode-border, #31566a);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .security {
   margin-block: 24px;
   padding: clamp(16px, 3vw, 28px);
-  border-left: 3px solid var(--yellow);
-  background: #020b12;
+  border-left: 3px solid var(--mode-border, var(--yellow));
+  background: var(--mode-surface, #020b12);
   scroll-margin-top: 90px;
 }
 @media (prefers-reduced-motion: reduce) {

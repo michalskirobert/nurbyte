@@ -31,7 +31,7 @@
     color 0.15s ease;
 }
 .contact-lady:hover span {
-  background: #050b10;
+  background: var(--mode-surface, #050b10);
   color: #f5c518;
   transform: translate(-3px, -2px);
 }
@@ -45,7 +45,7 @@
   display: grid;
   place-items: center;
   padding: 22px;
-  background: rgba(0, 5, 9, 0.84);
+  background: var(--mode-surface, rgba(0, 5, 9, 0.84));
   backdrop-filter: blur(7px);
   animation: modalBackdrop 0.16s steps(3, end);
 }
@@ -53,7 +53,7 @@
   width: min(880px, 94vw);
   max-height: 88dvh;
   overflow: auto;
-  background: #07131b;
+  background: var(--mode-surface, #07131b);
   border: 3px solid #f5c518;
   box-shadow:
     10px 10px 0 #000,
@@ -76,7 +76,7 @@
 }
 .arcade-modal-bar button {
   border: 0;
-  background: #06131b;
+  background: var(--mode-surface, #06131b);
   color: #f5c518;
   width: 28px;
   height: 28px;
@@ -222,7 +222,7 @@
   color: #f5c518 !important;
 }
 .cli-muted {
-  color: #91aa9d !important;
+  color: var(--mode-text, #91aa9d) !important;
 }
 
 /* === v10 font plumbing + terminal category selector ===

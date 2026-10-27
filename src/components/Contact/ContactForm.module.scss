@@ -9,7 +9,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   padding: clamp(16px, 2.5vw, 28px);
-  background: rgba(1, 10, 14, 0.97);
+  background: var(--mode-surface, rgba(1, 10, 14, 0.97));
   font: 14px/1.65 var(--terminal);
   scrollbar-color: #71621d #07151d;
   overscroll-behavior: contain;

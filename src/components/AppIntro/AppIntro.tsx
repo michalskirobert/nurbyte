@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { INTRO_SESSION_KEY } from "@/utils/constants/display-mode";
 import { useEffect, useState } from "react";
 
 import styles from "./AppIntro.module.scss";
@@ -10,14 +10,22 @@ const MIN_INTRO_MS = 2200;
 const MAX_INTRO_MS = 5000;
 
 export default function AppIntro() {
-  const pathname = usePathname();
   const [leaving, setLeaving] = useState(false);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    let seen = document.documentElement.dataset.introSeen === "true";
+    try {
+      seen = seen || sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
+    } catch {
+      seen = false;
+    }
+    if (seen) {
+      const frame = requestAnimationFrame(() => setVisible(false));
+      return () => cancelAnimationFrame(frame);
+    }
     const startedAt = performance.now();
-    let heroReady =
-      pathname !== "/" || document.documentElement.dataset.heroReady === "true";
+    let heroReady = document.documentElement.dataset.heroReady === "true";
     let minimumElapsed = false;
     let finished = false;
     let exitTimer: number | undefined;
@@ -26,7 +34,15 @@ export default function AppIntro() {
       if (finished || !minimumElapsed || !heroReady) return;
       finished = true;
       setLeaving(true);
-      exitTimer = window.setTimeout(() => setVisible(false), 420);
+      exitTimer = window.setTimeout(() => {
+        setVisible(false);
+        try {
+          sessionStorage.setItem(INTRO_SESSION_KEY, "1");
+          document.documentElement.dataset.introSeen = "true";
+        } catch {
+          // Storage restrictions must not block access to the homepage.
+        }
+      }, 420);
     };
 
     const onHeroReady = () => {
@@ -34,11 +50,9 @@ export default function AppIntro() {
       finish();
     };
 
-    if (pathname === "/") {
-      window.addEventListener("nurbyte:hero-ready", onHeroReady, {
-        once: true,
-      });
-    }
+    window.addEventListener("nurbyte:hero-ready", onHeroReady, {
+      once: true,
+    });
 
     const minTimer = window.setTimeout(
       () => {
@@ -61,7 +75,7 @@ export default function AppIntro() {
       if (exitTimer) window.clearTimeout(exitTimer);
       window.removeEventListener("nurbyte:hero-ready", onHeroReady);
     };
-  }, [pathname]);
+  }, []);
 
   if (!visible) return null;
 

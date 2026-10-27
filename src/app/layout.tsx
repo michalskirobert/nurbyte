@@ -1,3 +1,5 @@
+import { DISPLAY_INIT } from "@/utils/constants/display-mode";
+import "../styles/utilities/_display-mode.scss";
 import type { Metadata, Viewport } from "next";
 import "../styles/base/_fonts.scss";
 import "./globals.css";
@@ -8,15 +10,6 @@ import styles from "./Layout.module.scss";
 
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-
-const DISPLAY_MODE_INIT = `
-  try {
-    var mode = localStorage.getItem("nurbyte-display-mode");
-    document.documentElement.dataset.displayMode = mode === "contrast" ? "contrast" : "light";
-  } catch (_) {
-    document.documentElement.dataset.displayMode = "light";
-  }
-`;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -204,7 +197,7 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <script dangerouslySetInnerHTML={{ __html: DISPLAY_MODE_INIT }} />
+        <script dangerouslySetInnerHTML={{ __html: DISPLAY_INIT }} />
       </head>
       <body suppressHydrationWarning>
         <a className={styles.skipLink} href="#main-content">

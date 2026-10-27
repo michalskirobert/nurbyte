@@ -3,14 +3,16 @@
   min-height: 100svh;
   overflow: clip;
   color: var(--ink);
-  background:
+  background: var(
+    --mode-page,
     radial-gradient(
       circle at 18% 12%,
       rgba(255, 210, 28, 0.08),
       transparent 27rem
     ),
     linear-gradient(rgba(2, 11, 18, 0.87), rgba(2, 11, 18, 0.97)),
-    url("/assets/backgrounds/projects.webp") center/cover fixed;
+    url("/assets/backgrounds/projects.webp") center/cover fixed
+  );
   font-family: var(--body);
 }
 .scanlines {
@@ -34,8 +36,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  border-bottom: 1px solid rgba(255, 210, 28, 0.28);
-  background: rgba(2, 11, 18, 0.9);
+  border-bottom: 1px solid var(--mode-border, rgba(255, 210, 28, 0.28));
+  background: var(--mode-surface, rgba(2, 11, 18, 0.9));
   backdrop-filter: blur(14px);
 }
 .brand {
@@ -69,7 +71,7 @@
 }
 .openAppSmall {
   padding: 10px 12px;
-  border: 1px solid var(--yellow);
+  border: 1px solid var(--mode-border, var(--yellow));
 }
 .hero {
   width: min(1320px, 92vw);
@@ -103,7 +105,7 @@
 }
 .lede {
   max-width: 680px;
-  color: #c9d7dc;
+  color: var(--mode-text, #c9d7dc);
   font-size: clamp(18px, 2vw, 24px);
   line-height: 1.45;
 }
@@ -115,9 +117,9 @@
 }
 .heroBadges span {
   padding: 7px 9px;
-  border: 1px solid #31566a;
-  background: rgba(4, 20, 31, 0.8);
-  color: #b9cbd3;
+  border: 1px solid var(--mode-border, #31566a);
+  background: var(--mode-surface, rgba(4, 20, 31, 0.8));
+  color: var(--mode-text, #b9cbd3);
   font:
     7px var(--font-press),
     var(--hud);
@@ -139,7 +141,7 @@
   font:
     8px var(--font-press),
     var(--hud);
-  border: 2px solid var(--yellow);
+  border: 2px solid var(--mode-border, var(--yellow));
   box-shadow: 4px 4px 0 #000;
   transition:
     transform 0.18s ease,
@@ -151,7 +153,7 @@
 }
 .secondaryAction {
   color: var(--yellow);
-  background: rgba(3, 18, 29, 0.86);
+  background: var(--mode-surface, rgba(3, 18, 29, 0.86));
 }
 .primaryAction:hover,
 .secondaryAction:hover {
@@ -164,8 +166,8 @@
 .heroVisual {
   position: relative;
   padding: 32px 10px 36px;
-  border: 2px solid #b99022;
-  background: #04111ce8;
+  border: 2px solid var(--mode-border, #b99022);
+  background: var(--mode-surface, #04111ce8);
   box-shadow:
     9px 9px 0 #02070c,
     0 0 38px #ffcb2926;
@@ -175,7 +177,7 @@
   content: "";
   position: absolute;
   inset: 9px;
-  border: 1px solid #173e51;
+  border: 1px solid var(--mode-border, #173e51);
   pointer-events: none;
 }
 .heroVisual img {
@@ -183,7 +185,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid #31566a;
+  border: 1px solid var(--mode-border, #31566a);
 }
 .windowLabel {
   position: absolute;
@@ -205,7 +207,7 @@
   bottom: 11px;
   display: flex;
   justify-content: space-between;
-  color: #8eabb8;
+  color: var(--mode-text, #8eabb8);
   font:
     6px var(--font-press),
     var(--hud);
@@ -216,8 +218,8 @@
 .intro {
   padding: 100px max(4vw, 20px);
   text-align: center;
-  background: #06121b;
-  border-top: 1px solid rgba(255, 210, 28, 0.18);
+  background: var(--mode-surface, #06121b);
+  border-top: 1px solid var(--mode-border, rgba(255, 210, 28, 0.18));
 }
 .intro h2,
 .sectionHeading h2,
@@ -231,15 +233,15 @@
 .intro > p:last-child {
   max-width: 850px;
   margin: auto;
-  color: #b9c9d0;
+  color: var(--mode-text, #b9c9d0);
   font-size: 20px;
   line-height: 1.55;
 }
 .features,
 .faq {
   padding: 90px max(4vw, 20px);
-  border-top: 1px solid rgba(255, 210, 28, 0.18);
-  background: rgba(2, 11, 18, 0.93);
+  border-top: 1px solid var(--mode-border, rgba(255, 210, 28, 0.18));
+  background: var(--mode-surface, rgba(2, 11, 18, 0.93));
 }
 .features {
   background:
@@ -260,7 +262,7 @@
 .featureGrid article {
   min-height: 220px;
   padding: 26px;
-  border: 1px solid #31566a;
+  border: 1px solid var(--mode-border, #31566a);
   background: linear-gradient(
     145deg,
     rgba(8, 35, 49, 0.95),
@@ -283,12 +285,12 @@
 .featureGrid p,
 .workflow p,
 .cta p {
-  color: #aebfc7;
+  color: var(--mode-text, #aebfc7);
   line-height: 1.5;
 }
 .useCases {
   padding: 90px max(4vw, 20px);
-  border-top: 1px solid rgba(255, 210, 28, 0.18);
+  border-top: 1px solid var(--mode-border, rgba(255, 210, 28, 0.18));
   background:
     radial-gradient(
       circle at 82% 18%,
@@ -306,8 +308,8 @@
 }
 .useCaseGrid article {
   padding: 24px;
-  border: 1px solid #294c5e;
-  background: rgba(4, 20, 31, 0.82);
+  border: 1px solid var(--mode-border, #294c5e);
+  background: var(--mode-surface, rgba(4, 20, 31, 0.82));
   box-shadow: 4px 4px 0 #010609;
 }
 .useCaseGrid h3 {
@@ -320,7 +322,7 @@
 }
 .useCaseGrid p {
   margin: 0;
-  color: #b9c9d0;
+  color: var(--mode-text, #b9c9d0);
   line-height: 1.55;
 }
 .workflow {
@@ -329,7 +331,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 70px;
   align-items: center;
-  background: #06121b;
+  background: var(--mode-surface, #06121b);
 }
 .workflow > div {
   max-width: 650px;
@@ -349,8 +351,8 @@
   grid-template-columns: 42px 1fr;
   align-items: center;
   gap: 12px;
-  border: 1px solid #31566a;
-  background: #020b12;
+  border: 1px solid var(--mode-border, #31566a);
+  background: var(--mode-surface, #020b12);
   box-shadow: 4px 4px 0 #000;
 }
 .flowTerminal b {
@@ -360,7 +362,7 @@
     var(--hud);
 }
 .flowTerminal span {
-  color: #e4edf0;
+  color: var(--mode-text, #e4edf0);
   font:
     18px var(--font-terminal),
     var(--terminal);
@@ -392,13 +394,13 @@
   margin: 0;
 }
 .faq {
-  background: #020b12;
+  background: var(--mode-surface, #020b12);
 }
 .faq details {
   width: min(1000px, 100%);
   margin: 0 auto 10px;
-  border: 1px solid #294c5e;
-  background: rgba(4, 20, 31, 0.86);
+  border: 1px solid var(--mode-border, #294c5e);
+  background: var(--mode-surface, rgba(4, 20, 31, 0.86));
 }
 .faq summary {
   cursor: pointer;
@@ -412,7 +414,7 @@
 .faq details p {
   margin: 0;
   padding: 0 20px 20px;
-  color: #b9c9d0;
+  color: var(--mode-text, #b9c9d0);
   line-height: 1.5;
 }
 .footer {
@@ -421,9 +423,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  border-top: 1px solid #173e51;
-  background: #01070c;
-  color: #829ba6;
+  border-top: 1px solid var(--mode-border, #173e51);
+  background: var(--mode-surface, #01070c);
+  color: var(--mode-text, #829ba6);
   font-size: 15px;
 }
 .footer b {
@@ -518,7 +520,6 @@
 }
 
 .page {
-  filter: var(--product-contrast, none);
   overflow-wrap: anywhere;
 }
 .page section[id] {

@@ -4,8 +4,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   min-height: 390px;
-  border: 2px solid #b38e25;
-  background: #06131ef2;
+  border: 2px solid var(--mode-border, #b38e25);
+  background: var(--mode-surface, #06131ef2);
   box-shadow: 6px 6px 0 #02070c;
   scroll-snap-align: start;
 }
@@ -13,8 +13,8 @@
   position: relative;
   min-width: 0;
   min-height: 260px;
-  border-right: 1px solid #9d7d22;
-  background: #07111d;
+  border-right: 1px solid var(--mode-border, #9d7d22);
+  background: var(--mode-surface, #07111d);
 }
 .art img {
   object-position: center;
@@ -24,8 +24,8 @@
   top: 12px;
   left: 12px;
   padding: 8px;
-  border: 1px solid var(--yellow);
-  background: #020b12e6;
+  border: 1px solid var(--mode-border, var(--yellow));
+  background: var(--mode-surface, #020b12e6);
   color: var(--yellow);
   font: 8px/1 var(--hud);
 }
@@ -41,7 +41,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
-  color: #a8c4d0;
+  color: var(--mode-text, #a8c4d0);
   font: 7px/1.8 var(--hud);
 }
 .meta i {
@@ -50,14 +50,14 @@
 }
 .info h3 {
   margin: 18px 0 14px;
-  color: #f6f4ea;
+  color: var(--mode-text, #f6f4ea);
   font: 700 clamp(30px, 3vw, 42px)/1.15 var(--display);
   overflow-wrap: anywhere;
   letter-spacing: -0.02em;
 }
 .info p {
   margin: 0;
-  color: #c9d7dc;
+  color: var(--mode-text, #c9d7dc);
   font: 15px/1.65 var(--body);
 }
 .tech {
@@ -68,8 +68,8 @@
 }
 .tech span {
   padding: 6px 8px;
-  border: 1px solid #31566a;
-  color: #b9cbd3;
+  border: 1px solid var(--mode-border, #31566a);
+  color: var(--mode-text, #b9cbd3);
   font: 6px/1.5 var(--hud);
 }
 .actions {
@@ -90,7 +90,7 @@
   background: var(--yellow);
   font: 7px/1.6 var(--hud);
   text-decoration: none;
-  border: 1px solid #ffe260;
+  border: 1px solid var(--mode-border, #ffe260);
 }
 .action svg,
 .disabled svg {
@@ -113,7 +113,7 @@
   place-content: center;
   gap: 16px;
   height: 100%;
-  color: #b7c9d0;
+  color: var(--mode-text, #b7c9d0);
   text-align: center;
 }
 .placeholder b {
@@ -131,7 +131,7 @@
     min-height: 0;
     aspect-ratio: 16/10;
     border-right: 0;
-    border-bottom: 1px solid #9d7d22;
+    border-bottom: 1px solid var(--mode-border, #9d7d22);
   }
   .info {
     padding: 20px 18px;

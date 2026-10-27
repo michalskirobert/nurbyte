@@ -48,7 +48,7 @@
   padding: 9px 13px;
   border: 1px solid #1a536d;
   border-radius: 8px;
-  background: rgba(2, 14, 24, 0.86);
+  background: var(--mode-surface, rgba(2, 14, 24, 0.86));
   box-shadow: 0 10px 30px #0008;
   backdrop-filter: blur(10px);
 }
@@ -115,7 +115,7 @@
   margin: 0 0 24px;
   border: 1px solid #1a607d;
   border-radius: 7px;
-  background: rgba(1, 13, 22, 0.91);
+  background: var(--mode-surface, rgba(1, 13, 22, 0.91));
   box-shadow: 0 15px 38px #0008;
   font-family: var(--font-terminal);
   font-size: 18px;
@@ -305,8 +305,8 @@
     right: 8px !important;
     width: min(350px, calc(100% - 16px)) !important;
     padding: 66px 14px 15px !important;
-    border-color: #24637e !important;
-    background: rgba(2, 15, 25, 0.97) !important;
+    border-color: var(--mode-border, #24637e) !important;
+    background: var(--mode-surface, rgba(2, 15, 25, 0.97)) !important;
     box-shadow: 0 20px 60px #000b !important;
   }
   .mobile-drawer > .drawer-close {

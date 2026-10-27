@@ -50,7 +50,7 @@
 #tech .tech-area {
   padding: 8px 11px 7px;
   color: #eaf5f6;
-  background: rgba(4, 15, 23, 0.8);
+  background: var(--mode-surface, rgba(4, 15, 23, 0.8));
   border: 1px solid rgba(255, 211, 26, 0.72);
   box-shadow: 3px 3px 0 #02070cb8;
   font:
@@ -69,7 +69,7 @@
   gap: 12px;
   padding: 22px;
   border: 2px solid #a98725;
-  background: rgba(4, 15, 23, 0.9);
+  background: var(--mode-surface, rgba(4, 15, 23, 0.9));
   box-shadow: 8px 8px 0 rgba(2, 7, 12, 0.84);
 }
 #tech .tech-slot {
@@ -89,8 +89,8 @@
 #tech .tech-slot:hover,
 #tech .tech-slot:focus-visible,
 #tech .tech-slot.selected {
-  border-color: #ffd31a;
-  background: #102b35;
+  border-color: var(--mode-border, #ffd31a);
+  background: var(--mode-surface, #102b35);
   transform: translateY(-2px);
   outline: none;
   box-shadow:
@@ -117,7 +117,7 @@
 }
 #tech .tech-inspector {
   border: 2px solid #a98725;
-  background: rgba(4, 15, 23, 0.93);
+  background: var(--mode-surface, rgba(4, 15, 23, 0.93));
   box-shadow: 8px 8px 0 rgba(2, 7, 12, 0.84);
   padding: 28px;
   display: flex;
@@ -308,8 +308,8 @@
   grid-template-columns: repeat(5, minmax(72px, 1fr)) !important;
 }
 #tech .tech-slot:nth-child(-n + 5) {
-  border-color: rgba(255, 211, 26, 0.82);
-  background: rgba(13, 31, 40, 0.96);
+  border-color: var(--mode-border, rgba(255, 211, 26, 0.82));
+  background: var(--mode-surface, rgba(13, 31, 40, 0.96));
 }
 #tech .tech-slot:nth-child(-n + 5)::after {
   content: "CORE";

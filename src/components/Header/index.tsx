@@ -1,50 +1,20 @@
 "use client";
 
+import { useDisplayMode } from "@/hooks/useDisplayMode";
 import NurByteLogo from "@/components/NurByteLogo";
 import styles from "./Header.module.scss";
 import { observeSections } from "@/utils/functions/observe-sections";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { Menu, Sun } from "lucide-react";
 import HeaderLady from "./HeaderLady";
 import MobileMenu from "./MobileMenu";
 import Navigation from "./Navigation";
 
-type DisplayMode = "light" | "contrast";
-
-const DISPLAY_MODE_EVENT = "nurbyte-display-mode-change";
-
-const subscribeToDisplayMode = (callback: () => void) => {
-  window.addEventListener(DISPLAY_MODE_EVENT, callback);
-
-  return () => window.removeEventListener(DISPLAY_MODE_EVENT, callback);
-};
-
-const getDisplayMode = (): DisplayMode =>
-  document.documentElement.dataset.displayMode === "contrast"
-    ? "contrast"
-    : "light";
-
-const getServerDisplayMode = (): DisplayMode => "light";
-
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
-  const displayMode = useSyncExternalStore(
-    subscribeToDisplayMode,
-    getDisplayMode,
-    getServerDisplayMode,
-  );
+  const { displayMode, changeDisplayMode } = useDisplayMode();
   const [brandHovered, setBrandHovered] = useState(false);
-
-  const changeDisplayMode = (mode: DisplayMode) => {
-    document.documentElement.dataset.displayMode = mode;
-    try {
-      localStorage.setItem("nurbyte-display-mode", mode);
-    } catch {
-      document.documentElement.dataset.displayMode = mode;
-    }
-    window.dispatchEvent(new Event(DISPLAY_MODE_EVENT));
-  };
 
   useEffect(
     () =>

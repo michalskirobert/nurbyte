@@ -64,7 +64,7 @@
   width: max-content;
   padding: 8px 11px 7px;
   color: #eaf5f6;
-  background: rgba(4, 15, 23, 0.78);
+  background: var(--mode-surface, rgba(4, 15, 23, 0.78));
   border: 1px solid rgba(255, 211, 26, 0.72);
   box-shadow: 3px 3px 0 rgba(2, 7, 12, 0.72);
   font:
@@ -82,7 +82,7 @@
 #about .about-profile,
 #about .about-log {
   border: 2px solid #a98725;
-  background: rgba(4, 15, 23, 0.9);
+  background: var(--mode-surface, rgba(4, 15, 23, 0.9));
   box-shadow: 8px 8px 0 rgba(2, 7, 12, 0.84);
 }
 #about .about-profile {
@@ -159,7 +159,7 @@
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid #816b2c;
-  background: #071722;
+  background: var(--mode-surface, #071722);
   font:
     8px "Press Start 2P",
     monospace;
@@ -187,7 +187,7 @@
   font:
     8px "Press Start 2P",
     monospace;
-  background: #0b1d27;
+  background: var(--mode-surface, #0b1d27);
 }
 #about .about-stat b {
   color: #f1f2e8;
@@ -211,7 +211,7 @@
 #about .about-inventory span {
   padding: 7px 8px;
   border: 1px solid rgba(120, 215, 221, 0.46);
-  background: #0a202a;
+  background: var(--mode-surface, #0a202a);
   color: #c8e8e9;
   font:
     7px "Press Start 2P",
@@ -252,11 +252,14 @@
     background-position: 61% center;
   }
   #about .about-shade {
-    background: linear-gradient(
-      180deg,
-      rgba(3, 9, 14, 0.36),
-      rgba(3, 9, 14, 0.77) 38%,
-      rgba(3, 9, 14, 0.92) 100%
+    background: var(
+      --mode-surface,
+      linear-gradient(
+        180deg,
+        rgba(3, 9, 14, 0.36),
+        rgba(3, 9, 14, 0.77) 38%,
+        rgba(3, 9, 14, 0.92) 100%
+      )
     );
   }
   #about .about-shell {

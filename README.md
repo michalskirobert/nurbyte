@@ -55,3 +55,13 @@ The three existing arcade families are served locally from `public/assets/fonts`
 The homepage imports its scene stylesheet. The custom 404 page owns scoped page and mascot modules, so it never relies on loading the homepage first. Shared branding and the recovered project cards and technology panel use scoped modules.
 
 After a production build, run `node scripts/check-build.mjs` to check generated HTML, metadata, anchors, asset paths, intro isolation, documentation, and the 404 stylesheet/mascot regression. `docs/recovery-responsive-checks.json` records Chromium viewport checks; these are not native Safari/iOS tests or Lighthouse scores.
+
+## Final UX polish
+
+`UX-POLISH-REPORT.md` describes the scoped background, contrast and intro changes and their validation. `HomeBackground` blends the existing scene assets in one viewport layer. It enables only after image decode; the original section backgrounds remain the fallback. Scroll updates use opacity and integer-pixel transforms, with cached section offsets, mobile limits and reduced-motion support.
+
+Display mode remains `light` (the original normal artwork mode) or `contrast`, persisted under `nurbyte-display-mode` in localStorage and applied to the root element before paint. Shared tokens also load on direct product and 404 visits. Component defaults are retained as CSS variable fallbacks.
+
+The branded homepage intro records `nurbyte:intro:seen=1` in sessionStorage only after a successful animation and exit. Returning in the same tab skips it before paint. The existing hero-ready synchronization and timeout remain; the timeout does not mark an unsuccessful intro complete. Storage denial falls back to bounded playback.
+
+The latest behavior is documented in `SCROLL-DRIVEN-BACKGROUNDS.md`: section-edge gradients remain removed, shading stays shared, and background progress is linked directly to scrolling. Stopping holds the exact blend; reversing retraces it.

@@ -26,12 +26,11 @@
   align-items: stretch !important;
 }
 #about .about-profile {
-  background: linear-gradient(
-    135deg,
-    rgba(3, 17, 25, 0.94),
-    rgba(3, 17, 25, 0.78)
+  background: var(
+    --mode-surface,
+    linear-gradient(135deg, rgba(3, 17, 25, 0.94), rgba(3, 17, 25, 0.78))
   ) !important;
-  border-color: rgba(255, 210, 26, 0.72) !important;
+  border-color: var(--mode-border, rgba(255, 210, 26, 0.72)) !important;
   padding: 34px 38px 30px !important;
 }
 #about .about-profile h3 {
@@ -54,7 +53,7 @@
   max-width: 690px !important;
   font-size: 15px !important;
   line-height: 1.55 !important;
-  color: rgba(239, 247, 249, 0.82) !important;
+  color: var(--mode-text, rgba(239, 247, 249, 0.82)) !important;
 }
 #about .about-meta {
   margin-top: 20px !important;
@@ -63,13 +62,13 @@
 
 /* Log becomes lighter and denser instead of competing with the profile card. */
 #about .about-log {
-  background: rgba(3, 17, 25, 0.78) !important;
-  border-color: rgba(255, 210, 26, 0.42) !important;
+  background: var(--mode-surface, rgba(3, 17, 25, 0.78)) !important;
+  border-color: var(--mode-border, rgba(255, 210, 26, 0.42)) !important;
 }
 #about .about-log header {
   min-height: 48px !important;
   padding: 0 18px !important;
-  background: rgba(2, 13, 20, 0.72) !important;
+  background: var(--mode-surface, rgba(2, 13, 20, 0.72)) !important;
 }
 #about .about-log-item {
   padding: 18px !important;
@@ -77,13 +76,13 @@
 #about .about-log-item p {
   font-size: 14px !important;
   line-height: 1.42 !important;
-  color: rgba(239, 247, 249, 0.76) !important;
+  color: var(--mode-text, rgba(239, 247, 249, 0.76)) !important;
 }
 #about .about-log-item h4 {
   font-family: var(--font-press), monospace !important;
   font-size: 7px !important;
   line-height: 1.5 !important;
-  color: rgba(255, 255, 255, 0.72) !important;
+  color: var(--mode-text, rgba(255, 255, 255, 0.72)) !important;
 }
 #about .about-log-index {
   font-family: var(--font-press), monospace !important;
@@ -130,7 +129,7 @@
   line-height: 1.42 !important;
   letter-spacing: 0 !important;
   font-weight: 400 !important;
-  color: rgba(245, 249, 250, 0.88) !important;
+  color: var(--mode-text, rgba(245, 249, 250, 0.88)) !important;
 }
 #projects .project-meta,
 #projects .project-tech span,
@@ -163,8 +162,8 @@
   padding: 0 12px 0 15px !important;
   gap: 10px !important;
   transform: translateX(-50%) !important;
-  color: #fff !important;
-  background: rgba(0, 10, 16, 0.88) !important;
+  color: var(--mode-text, #fff) !important;
+  background: var(--mode-surface, rgba(0, 10, 16, 0.88)) !important;
   border: 1px solid rgba(255, 210, 26, 0.8) !important;
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.38),
@@ -199,8 +198,8 @@
 }
 #home .scroll-hint:hover,
 #home .scroll-hint:focus-visible {
-  background: rgba(0, 14, 22, 0.97) !important;
-  border-color: #ffd21a !important;
+  background: var(--mode-surface, rgba(0, 14, 22, 0.97)) !important;
+  border-color: var(--mode-border, #ffd21a) !important;
   transform: translateX(-50%) translateY(-2px) !important;
 }
 @keyframes scrollPillFloat {
@@ -286,7 +285,7 @@
   letter-spacing: 0 !important;
 }
 #projects .project-rail-card .project-type {
-  color: #9bb5c0 !important;
+  color: var(--mode-text, #9bb5c0) !important;
   font-size: 7px !important;
 }
 #projects .project-rail-card .project-status {
@@ -316,7 +315,7 @@
   transform: translateX(-50%) !important;
   background: rgba(255, 210, 26, 0.96) !important;
   color: #071018 !important;
-  border-color: #fff0a0 !important;
+  border-color: var(--mode-border, #fff0a0) !important;
   box-shadow:
     0 8px 26px rgba(0, 0, 0, 0.42),
     0 0 22px rgba(255, 210, 26, 0.26) !important;

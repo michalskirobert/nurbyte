@@ -8,7 +8,14 @@ html[data-display-mode="contrast"] {
   --muted: #ffffff;
   --navy: #000000;
   --panel: rgba(0, 0, 0, 0.96);
-  --line: #ffd21c;
+  --line: #ffe066;
+  --mode-text: #ffffff;
+  --mode-border: #ffe066;
+  --mode-surface: #000000;
+  --mode-page: #000000;
+  --scene-veil: linear-gradient(#000b, #000c);
+  --green: #5cffb3;
+  --red: #ff7d8e;
 }
 
 html[data-display-mode="contrast"],
@@ -47,6 +54,10 @@ html[data-display-mode="contrast"]
     .hud,
     .terminal,
     .contact-terminal,
+    .mobile-drawer,
+    .about-profile,
+    .tech-inventory,
+    .tech-slot,
     .project-rail-card,
     .project-grid-panel,
     .about-card,
@@ -88,4 +99,44 @@ html[data-display-mode="contrast"] .shade {
       rgba(0, 0, 0, 0.78)
     ),
     linear-gradient(0deg, rgba(0, 0, 0, 0.82), transparent 42%);
+}
+
+html[data-display-mode="contrast"]
+  :is(
+    .about-profile,
+    .about-log,
+    .tech-inventory,
+    .tech-slot,
+    .mobile-drawer,
+    .contact-terminal
+  ) {
+  background: #000 !important;
+  border-color: #ffe066 !important;
+}
+html[data-display-mode="contrast"]
+  :is(
+    .about-profile,
+    .about-log,
+    .tech-inventory,
+    .mobile-drawer,
+    .contact-terminal
+  )
+  :is(small, span:not(.cli-shell), .cli-muted) {
+  color: #fff;
+}
+html[data-display-mode="contrast"]
+  :is(.about-shade, .tech-shade, .contact-shade) {
+  background: #000b;
+}
+html[data-display-mode="contrast"]
+  :is(button, input, textarea, select, summary, a):focus-visible {
+  outline: 3px solid #ffe066 !important;
+  outline-offset: 4px;
+}
+html[data-display-mode="contrast"]
+  :is(button:disabled, [aria-disabled="true"]) {
+  opacity: 1;
+  color: #c5c5c5 !important;
+  border-color: #949494 !important;
+  cursor: not-allowed;
 }

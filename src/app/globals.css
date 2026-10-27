@@ -36,8 +36,3 @@ main:focus {
     scroll-behavior: auto;
   }
 }
-
-html[data-display-mode="contrast"] {
-  --product-border: #fff;
-  --product-contrast: contrast(1.06);
-}
