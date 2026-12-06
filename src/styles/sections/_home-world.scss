@@ -154,9 +154,13 @@
   opacity: calc(1 - var(--leave, 0));
   transform: translateY(calc(var(--leave, 0) * -18px));
 }
-#home.is-leaving .hero-copy,
-#home.is-leaving .terminal {
+#home.is-leaving .hero-copy {
   opacity: calc(1 - var(--leave, 0) * 1.35);
+}
+@media (min-width: 761px) {
+  #home.is-leaving .terminal:not(:focus-within) {
+    opacity: calc(1 - var(--leave, 0) * 1.35);
+  }
 }
 @media (max-width: 900px) {
   .home-game-status {

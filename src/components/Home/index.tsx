@@ -18,15 +18,17 @@ export default function Home() {
       <HomeStatus />
       <div className={`shade ${background.legacyShade}`} />
       <div className="ambient" />
-      <HeroContent />
+      <div className="hero-stage">
+        <HeroContent />
+        <HeroCharacters />
+        <a className="scroll-hint" href="#projects">
+          SCROLL TO EXPLORE{" "}
+          <span>
+            <ChevronDown aria-hidden="true" />
+          </span>
+        </a>
+      </div>
       <HeroTerminal />
-      <HeroCharacters />
-      <a className="scroll-hint" href="#projects">
-        SCROLL TO EXPLORE{" "}
-        <span>
-          <ChevronDown aria-hidden="true" />
-        </span>
-      </a>
       <HomeEffects />
     </section>
   );
