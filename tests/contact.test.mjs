@@ -24,6 +24,8 @@ const valid = {
   email: "test@example.com",
   category: "project",
   message: "A test message with enough characters.",
+  captchaToken: "valid-token",
+  captchaAnswer: "ABC234",
 };
 const config = {
   SMTP_HOST: "smtp.example.invalid",
@@ -40,6 +42,8 @@ const handler = (failure) => {
     process: { env: { ...config } },
     console: { warn() {}, error() {} },
     require(id) {
+      if (id === "@/server/captcha/contact-challenge")
+        return { verifyContactChallenge: (token, answer) => token === "valid-token" && answer === "ABC234" };
       if (id === "nodemailer")
         return {
           createTransport() {
@@ -93,6 +97,11 @@ test("malformed JSON and invalid field types return 400 before sending", async (
     { ...valid, name: "a".repeat(81) },
   ])
     assert.equal((await POST(request(body))).status, 400);
+  assert.equal(sent.length, 0);
+});
+test("incorrect verification is rejected before sending mail", async () => {
+  const { POST, sent } = handler();
+  assert.equal((await POST(request({ ...valid, captchaAnswer: "WRONG" }))).status, 400);
   assert.equal(sent.length, 0);
 });
 test("valid mail returns success without internal SMTP identifiers", async () => {

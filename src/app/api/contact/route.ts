@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
 import { confirmationMail, ownerMail } from "@/lib/mail/templates";
+import { verifyContactChallenge } from "@/server/captcha/contact-challenge";
 
 export const runtime = "nodejs";
 const contactSchema = z.object({
@@ -9,6 +10,8 @@ const contactSchema = z.object({
   email: z.string().trim().email().max(160),
   message: z.string().trim().min(10).max(250),
   category: z.enum(["project", "collaboration", "hello"]),
+  captchaToken: z.string().min(1).max(2000),
+  captchaAnswer: z.string().min(1).max(20),
 });
 
 export async function POST(request: Request) {
@@ -32,7 +35,10 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  const { name, email, message, category } = parsed.data;
+  const { name, email, message, category, captchaToken, captchaAnswer } = parsed.data;
+  if (!verifyContactChallenge(captchaToken, captchaAnswer)) {
+    return NextResponse.json({ ok: false, error: "Incorrect or expired answer. Try the new question." }, { status: 400 });
+  }
   try {
     const host = process.env.SMTP_HOST,
       user = process.env.SMTP_USER,

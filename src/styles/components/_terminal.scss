@@ -4,13 +4,14 @@
   right: 4vw;
   top: 110px;
   width: min(480px, 31vw);
+  min-height: 215px;
   border: 2px solid #0d789f;
   border-radius: 8px;
   background: rgba(1, 17, 28, 0.93);
   box-shadow: 0 18px 50px #000a;
   font-family: var(--terminal);
-  font-size: 16px;
-  padding: 46px 14px 14px;
+  font-size: 20px;
+  padding: 46px 18px 16px;
   color: #9ed9ef;
 }
 .term-bar {
@@ -42,85 +43,12 @@
   margin-left: 5px;
   color: #a6c5d2;
 }
-.terminal :is(p, ol, ul) {
+.terminal pre {
+  white-space: pre-wrap;
   margin: 0;
-}
-.terminal :is(ol, ul) {
-  padding: 0;
-  list-style: none;
-}
-.terminal-prompt {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 7px;
-}
-.terminal-prompt > span,
-.terminal-entry > code {
-  color: var(--yellow);
-}
-.terminal :is(button, textarea) {
-  min-height: 30px;
-  border: 1px solid #397f98;
-  border-radius: 4px;
-  background: #041d2a;
-  color: #e6f8ff;
   font: inherit;
 }
-.terminal textarea {
-  width: 100%;
-  padding: 3px 7px;
-  resize: none;
-}
-.terminal textarea::placeholder {
-  color: #a6c5d2;
-}
-.terminal button {
-  padding: 2px 7px;
-  cursor: pointer;
-}
-.terminal button:hover {
-  border-color: var(--yellow);
-}
-.terminal-commands {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 8px 0;
-}
-.terminal-transcript {
-  height: 110px;
-  padding: 6px 7px;
-  overflow: auto;
-  scroll-behavior: auto;
-  border-top: 1px solid #397f98;
-  overflow-wrap: anywhere;
-}
-.terminal-transcript:focus-visible {
-  outline-offset: -2px;
-}
-.terminal-entry + .terminal-entry {
-  margin-top: 8px;
-  border-top: 1px solid #397f98;
-  padding-top: 8px;
-}
-.terminal-entry a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  color: #a8e8fd;
-  text-decoration: underline;
-}
-
-@media (max-width: 760px) {
-  #home .hero-stage {
-    position: relative;
-    min-height: 100svh;
-  }
-  #home .terminal {
-    position: relative;
-    inset: auto;
-    width: auto;
-    margin: 0 24px;
-  }
+.cursor {
+  animation: blink 0.75s step-end infinite;
+  color: #fff;
 }

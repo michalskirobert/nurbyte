@@ -1,0 +1,281 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e35]:
+    - generic [ref=e36]:
+      - link "NurByte home" [ref=e37] [cursor=pointer]:
+        - /url: "#home"
+        - generic [ref=e39]:
+          - text: NurByte
+          - generic [ref=e40]: Software Lab </>
+      - button "Say hello to Lady" [ref=e41] [cursor=pointer]
+    - navigation "Main navigation" [ref=e42]:
+      - link "HOME" [ref=e43] [cursor=pointer]:
+        - /url: "#home"
+      - link "PROJECTS" [ref=e48] [cursor=pointer]:
+        - /url: "#projects"
+      - link "ABOUT" [ref=e52] [cursor=pointer]:
+        - /url: "#about"
+      - link "TECH" [ref=e57] [cursor=pointer]:
+        - /url: "#tech"
+      - link "CONTACT" [ref=e63] [cursor=pointer]:
+        - /url: "#contact"
+    - generic [ref=e68]:
+      - generic [ref=e69]: ONLINE
+      - group "Display mode" [ref=e71]:
+        - button "Normal display" [pressed] [ref=e72] [cursor=pointer]
+        - button "High contrast" [ref=e79] [cursor=pointer]
+  - main [ref=e84]:
+    - generic [ref=e85]:
+      - generic "Portfolio status":
+        - generic: PLAYER 01
+        - generic: NURBYTE
+        - generic: ● ONLINE
+      - generic:
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: // CODE · CREATE · EXPLORE
+          - heading [level=1] [ref=e89]:
+            - text: DIGITALSOLUTIONS
+            - emphasis [ref=e90]: WITHPURPOSE.
+          - paragraph [ref=e91]: Software engineering, web development and web design for modern websites, SaaS products and developer tools. Built in Poland for clients and users across Europe and Asia.
+          - generic [ref=e92]:
+            - link "VIEW PROJECTS" [ref=e93] [cursor=pointer]:
+              - /url: "#projects"
+            - link "LEARN MORE" [ref=e96] [cursor=pointer]:
+              - /url: "#about"
+        - img "NurByte creators with Lady"
+        - generic: Ready to build something amazing?
+        - link [ref=e97] [cursor=pointer]:
+          - /url: "#projects"
+      - 'region "nurbyte@dev: ~/portfolio" [ref=e101]':
+        - generic [ref=e107]:
+          - generic [ref=e108]: Command
+          - generic [aria-hidden] [ref=e109]: $
+          - textbox "Command" [ref=e110]:
+            - /placeholder: Type a command
+          - button "Run" [ref=e111] [cursor=pointer]
+        - group "Available commands" [ref=e112]:
+          - button "help" [ref=e113] [cursor=pointer]
+          - button "projects" [ref=e114] [cursor=pointer]
+          - button "about" [ref=e115] [cursor=pointer]
+          - button "contact" [ref=e116] [cursor=pointer]
+          - button "clear" [ref=e117] [cursor=pointer]
+        - region "Command transcript" [ref=e118]:
+          - paragraph [ref=e119]: Choose a command or type help.
+        - status [ref=e120]
+    - region [ref=e121]:
+      - button "Lady. select a project" [ref=e123] [cursor=pointer]:
+        - generic:
+          - img "Lady"
+        - generic: SELECT!
+      - generic [ref=e124]:
+        - generic [ref=e125]:
+          - generic [ref=e126]:
+            - text: 02 // PROJECT SELECT
+            - heading [level=2] [ref=e127]:
+              - text: CHOOSE YOUR
+              - emphasis [ref=e128]: PROJECT
+          - text: AREA 02 • BALI COAST • PROJECT ARCHIVE
+        - region "Projects" [ref=e129]:
+          - article [ref=e130]:
+            - generic [ref=e131]:
+              - img "DOCFLOW screenshot" [ref=e132]
+              - generic [ref=e133]: "01"
+            - generic [ref=e134]:
+              - generic [ref=e135]:
+                - generic [ref=e136]: WEB APP / SAAS
+                - generic [ref=e137]: ● ACTIVE
+              - heading "DOCFLOW" [level=3] [ref=e138]
+              - paragraph [ref=e139]: Document workflow software for reusable templates, document generation, PDF generation and email preparation in one focused workspace.
+              - generic [ref=e140]:
+                - generic [ref=e141]: NEXT.JS
+                - generic [ref=e142]: TYPESCRIPT
+                - generic [ref=e143]: PRISMA
+                - generic [ref=e144]: POSTGRESQL
+              - generic [ref=e145]:
+                - 'link "DETAILS: DOCFLOW" [ref=e146] [cursor=pointer]':
+                  - /url: /docflow
+                  - text: DETAILS
+                - 'link "OPEN APP: DOCFLOW" [ref=e151] [cursor=pointer]':
+                  - /url: https://docflow.nurbyte.dev
+                  - text: OPEN APP
+          - article [ref=e156]:
+            - generic [ref=e157]:
+              - img "HOSTS EDITOR screenshot" [ref=e158]
+              - generic [ref=e159]: "02"
+            - generic [ref=e160]:
+              - generic [ref=e161]:
+                - generic [ref=e162]: DESKTOP / DEV TOOL
+                - generic [ref=e163]: ● ACTIVE
+              - heading "HOSTS EDITOR" [level=3] [ref=e164]
+              - paragraph [ref=e165]: A free cross-platform hosts file editor for macOS, Windows and Linux with profiles, backups and safe apply flows.
+              - generic [ref=e166]:
+                - generic [ref=e167]: ELECTRON
+                - generic [ref=e168]: REACT
+                - generic [ref=e169]: TYPESCRIPT
+                - generic [ref=e170]: VITE
+              - 'link "HOSTS EDITOR DETAILS: HOSTS EDITOR" [ref=e172] [cursor=pointer]':
+                - /url: /hosts-editor
+                - text: HOSTS EDITOR DETAILS
+          - article [ref=e177]:
+            - generic [ref=e178]:
+              - generic [ref=e179]:
+                - generic [ref=e180]: "?"
+                - generic [ref=e181]: PROJECT LOCKED
+              - generic [ref=e182]: "03"
+            - generic [ref=e183]:
+              - generic [ref=e184]:
+                - generic [ref=e185]: LOCKED SLOT
+                - generic [ref=e186]: LOCKED
+              - heading "???" [level=3] [ref=e187]
+              - paragraph [ref=e188]: A new project will unlock here. The final slot always stays open for the next build.
+              - generic [ref=e189]: COMING SOON
+              - generic [ref=e191]: LOCKED
+        - group "Project navigation" [ref=e197]:
+          - button "Previous project" [ref=e198] [cursor=pointer]
+          - button "Next project" [ref=e201] [cursor=pointer]
+    - region [ref=e204]:
+      - generic [ref=e206]:
+        - generic [ref=e207]:
+          - generic [ref=e208]:
+            - text: 03 // PLAYER PROFILE
+            - heading [level=2] [ref=e209]:
+              - text: BEYOND THE
+              - emphasis [ref=e210]: CODE.
+          - generic [ref=e211]: AREA 03 • INDONESIA • EXPLORER LOG
+        - generic [ref=e212]:
+          - article [ref=e213]:
+            - generic [ref=e214]: PLAYER 01 // SOFTWARE ENGINEER
+            - heading [level=3] [ref=e215]:
+              - text: ENGINEER.
+              - emphasis [ref=e216]: PRODUCT THINKER.
+              - text: BUILDER.
+            - paragraph [ref=e217]: I design and build production-ready web applications, SaaS products and developer tools. combining maintainable engineering with product thinking, accessibility and a strong focus on the people who actually use the software.
+            - generic [ref=e218]:
+              - generic [ref=e219]: WORK MODE
+              - generic [ref=e220]: REMOTE
+              - generic [ref=e221]: •
+              - generic [ref=e222]: FOCUS
+              - generic [ref=e223]: PRODUCT ENGINEERING
+            - link "VIEW PROJECTS" [ref=e225] [cursor=pointer]:
+              - /url: "#projects"
+          - generic "Player attributes" [ref=e228]:
+            - generic [ref=e229]:
+              - generic [ref=e230]: ENGINEER.LOG
+              - generic [ref=e231]: ● AVAILABLE
+            - generic [ref=e232]:
+              - generic [ref=e233]: "01"
+              - generic [ref=e234]:
+                - text: PRODUCT ENGINEERING
+                - paragraph [ref=e235]: From idea and architecture to polished production UI. focused on solving real business problems.
+            - generic [ref=e236]:
+              - generic [ref=e237]: "02"
+              - generic [ref=e238]:
+                - text: END-TO-END THINKING
+                - paragraph [ref=e239]: UX, accessibility, security and maintainable code are part of the product. not afterthoughts.
+            - generic [ref=e240]:
+              - generic [ref=e241]: "03"
+              - generic [ref=e242]:
+                - text: INDEPENDENT BUILDER
+                - paragraph [ref=e243]: Building NurByte products alongside professional software engineering work, from concept to release.
+            - generic "Professional strengths" [ref=e244]:
+              - generic [ref=e245]: REACT
+              - generic [ref=e246]: NEXT.JS
+              - generic [ref=e247]: TYPESCRIPT
+              - generic [ref=e248]: ACCESSIBILITY
+              - generic [ref=e249]: SECURITY
+              - generic [ref=e250]: PRODUCT UX
+    - region [ref=e251]:
+      - generic [ref=e253]:
+        - generic [ref=e254]:
+          - generic [ref=e255]:
+            - text: 04 // TECH INVENTORY
+            - heading [level=2] [ref=e256]:
+              - text: BUILD ACROSS
+              - emphasis [ref=e257]: PLATFORMS.
+          - generic [ref=e258]: WEB • MOBILE • DESKTOP
+        - generic [ref=e259]:
+          - generic "Technology inventory" [ref=e260]:
+            - button "TypeScript" [ref=e261] [cursor=pointer]:
+              - generic [ref=e262]: "01"
+              - text: CORE
+            - button "React" [ref=e263] [cursor=pointer]:
+              - generic [ref=e264]: "02"
+              - text: CORE
+            - button "Next.js" [ref=e265] [cursor=pointer]:
+              - generic [ref=e266]: "03"
+              - text: CORE
+            - button "React Native" [ref=e267] [cursor=pointer]:
+              - generic [ref=e268]: "04"
+              - text: CORE
+            - button "Electron" [ref=e269] [cursor=pointer]:
+              - generic [ref=e270]: "05"
+              - text: CORE
+            - button "Redux Toolkit" [ref=e271] [cursor=pointer]:
+              - generic [ref=e272]: "06"
+            - button "React Query" [ref=e273] [cursor=pointer]:
+              - generic [ref=e274]: "07"
+            - button "React Hook Form" [ref=e275] [cursor=pointer]:
+              - generic [ref=e276]: "08"
+            - button "Zod" [ref=e277] [cursor=pointer]:
+              - generic [ref=e278]: "09"
+            - button "Tailwind CSS" [ref=e279] [cursor=pointer]:
+              - generic [ref=e280]: "10"
+            - button "MUI" [ref=e281] [cursor=pointer]:
+              - generic [ref=e282]: "11"
+            - button "Node.js" [ref=e283] [cursor=pointer]:
+              - generic [ref=e284]: "12"
+            - button "Express" [ref=e285] [cursor=pointer]:
+              - generic [ref=e286]: "13"
+            - button "Prisma" [ref=e287] [cursor=pointer]:
+              - generic [ref=e288]: "14"
+            - button "PostgreSQL" [ref=e289] [cursor=pointer]:
+              - generic [ref=e290]: "15"
+            - button "MongoDB" [ref=e291] [cursor=pointer]:
+              - generic [ref=e292]: "16"
+            - button "Vite" [ref=e293] [cursor=pointer]:
+              - generic [ref=e294]: "17"
+            - button "Docker" [ref=e295] [cursor=pointer]:
+              - generic [ref=e296]: "18"
+            - button "Git" [ref=e297] [cursor=pointer]:
+              - generic [ref=e298]: "19"
+            - button "Yarn" [ref=e299] [cursor=pointer]:
+              - generic [ref=e300]: "20"
+          - complementary [ref=e301]:
+            - generic [ref=e302]: SELECTED TECHNOLOGY
+            - heading "TYPESCRIPT" [level=3] [ref=e304]
+            - generic [ref=e305]: CORE / LANGUAGE
+            - paragraph [ref=e306]: The common foundation across my web, mobile and desktop application work.
+            - generic [ref=e307]:
+              - generic [ref=e308]: PROFILE
+              - generic [ref=e309]: ● FRONTEND / CROSS-PLATFORM
+    - generic [ref=e312]:
+      - generic [ref=e313]:
+        - generic [ref=e314]:
+          - text: 05 // OPEN CHANNEL
+          - heading [level=2] [ref=e315]:
+            - text: LET'S
+            - emphasis [ref=e316]: CONNECT.
+        - generic [ref=e317]: STATUS • AVAILABLE • REMOTE
+      - generic [ref=e318]:
+        - 'form "nurbyte@dev: ~/contact" [ref=e319]':
+          - status [ref=e325]
+          - generic [ref=e326]:
+            - generic [ref=e327]:
+              - generic [ref=e328]: nurbyte@dev:~$ contact --start
+              - generic [ref=e329]: ✓ Contact form ready
+              - generic [ref=e330]: Tell me a little about yourself. I'll guide you step by step.
+              - generic [ref=e332]: First, what's your name?
+            - generic [ref=e333]:
+              - generic [ref=e334]:
+                - text: Your name
+                - generic [aria-hidden] [ref=e335]: "*"
+              - generic [ref=e336]:
+                - generic [aria-hidden] [ref=e337]: $
+                - textbox "Your name" [ref=e338]
+                - button "Continue" [ref=e339] [cursor=pointer]
+        - button "Say hello to Lady" [ref=e340] [cursor=pointer]:
+          - generic [aria-hidden]:
+            - generic: NEED A DEVELOPER?
+  - button "Open Next.js Dev Tools" [ref=e346] [cursor=pointer]
+  - alert [ref=e350]
